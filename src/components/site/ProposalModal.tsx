@@ -111,7 +111,7 @@ export function ProposalModal() {
       service: formData.service,
       company_size: formData.companySize,
       message: formData.message,
-      _subject: `New Project Proposal Request from ${formData.fullName} - VND Tech`,
+      _subject: `New Demo & Proposal Request from ${formData.fullName} - VND Tech`,
       _template: "table",
       _captcha: "false",
     };
@@ -185,7 +185,7 @@ export function ProposalModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ type: "spring", damping: 28, stiffness: 360 }}
-            className="relative z-10 w-full max-w-[620px] max-h-[95vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#0a0a0c] p-6 sm:p-8 md:p-9 shadow-2xl shadow-black my-auto text-left"
+            className="relative z-10 w-full max-w-[580px] max-h-[92vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] rounded-[24px] sm:rounded-[28px] border border-white/10 bg-[#0a0a0c] p-5 sm:p-7 shadow-2xl shadow-black my-auto text-left"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
@@ -228,31 +228,34 @@ export function ProposalModal() {
               </div>
             ) : (
               <>
-                {/* Pill: ● REQUEST A PROPOSAL in Site's Red Color */}
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] text-white/90">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(255,26,26,0.9)] animate-pulse" />
-                  <span>REQUEST A PROPOSAL</span>
+                {/* Pill: ● REQUEST DEMO in Site's Red Color (Pixel-perfect optical vertical alignment) */}
+                <div className="inline-flex h-6 sm:h-[26px] items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-white/90">
+                  <span className="relative flex h-1.5 w-1.5 shrink-0 items-center justify-center">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(255,26,26,0.9)]" />
+                  </span>
+                  <span className="leading-none pt-[0.5px]">REQUEST DEMO</span>
                 </div>
 
                 {/* Title & Subtitle */}
-                <div className="mt-3.5 mb-5 sm:mb-6">
+                <div className="mt-2.5 mb-4 sm:mb-5">
                   <h2
                     id="modal-title"
-                    className="font-display text-2xl sm:text-[32px] font-extrabold tracking-tight text-white leading-tight"
+                    className="font-display text-2xl sm:text-[28px] font-extrabold tracking-tight text-white leading-tight"
                   >
                     Start Your Project
                   </h2>
-                  <p className="mt-1.5 text-xs sm:text-sm text-zinc-400">
-                    Fill out the form below to receive a customized proposal within 24 hours.
+                  <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+                    Fill out the form below to receive a customized demo & proposal within 24 hours.
                   </p>
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-3">
                   {/* Row 1: Full Name & Work Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Full Name <span className="text-primary font-bold">*</span>
                       </label>
                       <input
@@ -261,11 +264,11 @@ export function ProposalModal() {
                         placeholder="Your Name"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Work Email <span className="text-primary font-bold">*</span>
                       </label>
                       <input
@@ -274,15 +277,15 @@ export function ProposalModal() {
                         placeholder="Name@company.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>
                   </div>
 
                   {/* Row 2: Company Name & Location */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Company Name
                       </label>
                       <input
@@ -290,11 +293,11 @@ export function ProposalModal() {
                         placeholder="Your Company"
                         value={formData.companyName}
                         onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Location <span className="text-primary font-bold">*</span>
                       </label>
                       <input
@@ -303,22 +306,22 @@ export function ProposalModal() {
                         placeholder="City, State"
                         value={formData.location}
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                        className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </div>
                   </div>
 
                   {/* Row 3: Country & Phone Number */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Country
                       </label>
                       <div className="relative">
                         <select
                           value={formData.countryCode}
-                          onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
-                          className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2.5 pr-10 text-xs sm:text-sm text-white appearance-none cursor-pointer transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          onChange={(e) => handleCountryChange(e.target.value)}
+                          className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 pr-10 text-xs sm:text-sm text-white appearance-none cursor-pointer transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         >
                           {COUNTRIES.map((c) => (
                             <option key={c.code} value={c.code} className="bg-[#121214] text-white py-1">
@@ -330,13 +333,13 @@ export function ProposalModal() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Phone Number <span className="text-primary font-bold">*</span>
                       </label>
                       <div className="flex w-full rounded-xl border border-zinc-800 bg-[#121214] transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary overflow-hidden">
-                        <div className="flex items-center gap-1.5 border-r border-zinc-800 px-3 py-2.5 text-xs font-semibold text-zinc-300 bg-black/25 shrink-0 select-none">
-                          <span>{selectedCountry.code}</span>
-                          <span className="text-zinc-400 font-normal">{selectedCountry.dial}</span>
+                        <div className="flex items-center gap-1.5 border-r border-zinc-800 px-3 py-2 text-xs font-semibold text-zinc-300 bg-black/25 shrink-0 select-none">
+                          <span className="text-xs text-zinc-400">{selectedCountry.code}</span>
+                          <span className="text-primary font-bold">{selectedCountry.dial}</span>
                         </div>
                         <input
                           type="tel"
@@ -344,23 +347,23 @@ export function ProposalModal() {
                           placeholder="Phone number"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full bg-transparent px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 outline-none"
+                          className="w-full bg-transparent px-3 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-500 outline-none"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Row 4: Service Needed & Company Size */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Service Needed <span className="text-primary font-bold">*</span>
                       </label>
                       <div className="relative">
                         <select
                           value={formData.service}
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                          className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2.5 pr-10 text-xs sm:text-sm text-white appearance-none cursor-pointer transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 pr-10 text-xs sm:text-sm text-white appearance-none cursor-pointer transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         >
                           {SERVICES.map((s) => (
                             <option key={s} value={s} className="bg-[#121214] text-white py-1">
@@ -372,14 +375,14 @@ export function ProposalModal() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                      <label className="block text-xs font-medium text-zinc-300 mb-1">
                         Company Size
                       </label>
                       <div className="relative">
                         <select
                           value={formData.companySize}
                           onChange={(e) => setFormData({ ...formData, companySize: e.target.value })}
-                          className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2.5 pr-10 text-xs sm:text-sm text-white appearance-none cursor-pointer transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                          className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 pr-10 text-xs sm:text-sm text-white appearance-none cursor-pointer transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                         >
                           {COMPANY_SIZES.map((sz) => (
                             <option key={sz} value={sz} className="bg-[#121214] text-white py-1">
@@ -394,35 +397,35 @@ export function ProposalModal() {
 
                   {/* Row 5: Project Details / Message */}
                   <div>
-                    <label className="block text-xs font-medium text-zinc-300 mb-1.5">
+                    <label className="block text-xs font-medium text-zinc-300 mb-1">
                       Project Details / Message <span className="text-primary font-bold">*</span>
                     </label>
                     <textarea
                       required
-                      rows={3}
+                      rows={2}
                       placeholder="Briefly describe your requirements..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full rounded-xl border border-zinc-800 bg-[#121214] p-3 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+                      className="w-full rounded-xl border border-zinc-800 bg-[#121214] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-none min-h-[60px]"
                     />
                   </div>
 
                   {/* Button - In VND Tech Signature Site Color: Red Gradient + Red Glow */}
-                  <div className="pt-2">
+                  <div className="pt-2 pb-1">
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group relative w-full rounded-2xl bg-gradient-red py-3.5 px-6 font-bold text-white shadow-glow transition-all duration-300 hover:brightness-110 hover:shadow-glow-lg active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed text-sm sm:text-base"
+                      className="group relative w-full rounded-2xl bg-gradient-red py-3 px-6 font-bold text-white shadow-glow transition-all duration-300 hover:brightness-110 hover:shadow-glow-lg active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed text-sm sm:text-base"
                     >
                       {isSubmitting ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin text-white" />
-                          <span>Sending Proposal Request...</span>
+                          <span>Sending Demo Request...</span>
                         </>
                       ) : (
                         <>
                           <Send className="h-4 w-4 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          <span>Request Custom Proposal</span>
+                          <span>Request Demo</span>
                         </>
                       )}
                     </button>
