@@ -18,6 +18,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { CursorGlow, SmoothScroll } from "@/components/site/Shell";
 import { ProposalModal } from "@/components/site/ProposalModal";
+import { WhatsAppRobot } from "@/components/site/WhatsAppRobot";
 import { useRouterState } from "@tanstack/react-router";
 import { DEFAULT_OG_IMAGE, SITE_NAME, getRootSchemas } from "@/lib/seo";
 
@@ -160,6 +161,7 @@ function RootComponent() {
       </motion.main>
       <Footer />
       <ProposalModal />
+      <WhatsAppRobot />
       <Toaster theme="dark" position="bottom-right" />
     </QueryClientProvider>
   );
