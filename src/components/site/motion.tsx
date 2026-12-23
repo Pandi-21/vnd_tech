@@ -68,18 +68,25 @@ export function Magnetic({ children, className, strength = 0.35 }: { children: R
   const ref = useRef<HTMLDivElement>(null);
   const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 });
   const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 });
+  const updatePos = (clientX: number, clientY: number) => {
+    if (!ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    x.set((clientX - r.left - r.width / 2) * strength);
+    y.set((clientY - r.top - r.height / 2) * strength);
+  };
+  const resetPos = () => { x.set(0); y.set(0); };
   return (
     <motion.div
       ref={ref}
       className={cn("inline-block", className)}
       style={{ x, y }}
-      onMouseMove={(e) => {
-        if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
-        const r = ref.current!.getBoundingClientRect();
-        x.set((e.clientX - r.left - r.width / 2) * strength);
-        y.set((e.clientY - r.top - r.height / 2) * strength);
+      whileTap={{ scale: 0.96 }}
+      onPointerMove={(e) => updatePos(e.clientX, e.clientY)}
+      onTouchMove={(e) => {
+        if (e.touches[0]) updatePos(e.touches[0].clientX, e.touches[0].clientY);
       }}
-      onMouseLeave={() => { x.set(0); y.set(0); }}
+      onPointerLeave={resetPos}
+      onTouchEnd={resetPos}
     >
       {children}
     </motion.div>
@@ -91,24 +98,31 @@ export function TiltCard({ children, className }: { children: ReactNode; classNa
   const rx = useSpring(0, { stiffness: 150, damping: 15 });
   const ry = useSpring(0, { stiffness: 150, damping: 15 });
   const [glow, setGlow] = useState({ x: 50, y: 50 });
+  const updateTilt = (clientX: number, clientY: number) => {
+    if (!ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const px = (clientX - r.left) / r.width;
+    const py = (clientY - r.top) / r.height;
+    ry.set((px - 0.5) * 12);
+    rx.set(-(py - 0.5) * 12);
+    setGlow({ x: px * 100, y: py * 100 });
+  };
+  const resetTilt = () => { rx.set(0); ry.set(0); };
   return (
     <motion.div
       ref={ref}
       className={className}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      onMouseMove={(e) => {
-        if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
-        const r = ref.current!.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        ry.set((px - 0.5) * 12);
-        rx.set(-(py - 0.5) * 12);
-        setGlow({ x: px * 100, y: py * 100 });
+      whileTap={{ scale: 0.985 }}
+      onPointerMove={(e) => updateTilt(e.clientX, e.clientY)}
+      onTouchMove={(e) => {
+        if (e.touches[0]) updateTilt(e.touches[0].clientX, e.touches[0].clientY);
       }}
-      onMouseLeave={() => { rx.set(0); ry.set(0); }}
+      onPointerLeave={resetTilt}
+      onTouchEnd={resetTilt}
     >
       <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-40 transition-opacity duration-500 group-hover:opacity-100 group-active:opacity-100 md:opacity-0"
         style={{ background: `radial-gradient(400px circle at ${glow.x}% ${glow.y}%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 60%)` }}
       />
       {children}

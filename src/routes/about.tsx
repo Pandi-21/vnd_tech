@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildPageHead } from "@/lib/seo";
 import {
   AboutHero,
   StoryTimeline,
@@ -9,18 +10,16 @@ import {
 import { Stats, CtaBand } from "@/components/site/sections";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — VND Tech | Digital Engineering Studio" },
-      {
-        name: "description",
-        content:
-          "The story, principles, tech stack, and engineering team behind VND Tech. High-performance digital engineering studio.",
-      },
-      { property: "og:title", content: "About — VND Tech" },
-      { property: "og:description", content: "Beyond code. We shape what's next." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "About — VND Tech | Digital Engineering Studio",
+      description:
+        "The story, principles, tech stack, and engineering team behind VND Tech. High-performance digital engineering studio in Tamil Nadu, India.",
+      path: "/about",
+      ogTitle: "About — VND Tech",
+      ogDescription: "Beyond code. We shape what's next.",
+      breadcrumbName: "About",
+    }),
   component: () => (
     <>
       <AboutHero />

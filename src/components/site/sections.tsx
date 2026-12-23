@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Star, Quote, CheckCircle2, ChevronDown, Sparkles, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 import heroImg from "@/assets/hero-shapes.jpg";
 import { ABOUT_IMG, CONTACT, FAQS, PROCESS, PROJECTS, SERVICES, STATS, TESTIMONIALS, WHY } from "./data";
 import { Counter, Eyebrow, Magnetic, Reveal, SplitText, TiltCard } from "./motion";
@@ -48,13 +49,18 @@ export function Hero() {
 
   const d = intro ? 2.3 : 0.1;
 
+  const updateParallax = (clientX: number, clientY: number) => {
+    mx.set(clientX / window.innerWidth - 0.5);
+    my.set(clientY / window.innerHeight - 0.5);
+  };
+
   return (
     <section
       ref={ref}
       className="relative flex min-h-[100svh] items-center overflow-hidden"
-      onMouseMove={(e) => {
-        mx.set(e.clientX / window.innerWidth - 0.5);
-        my.set(e.clientY / window.innerHeight - 0.5);
+      onPointerMove={(e) => updateParallax(e.clientX, e.clientY)}
+      onTouchMove={(e) => {
+        if (e.touches[0]) updateParallax(e.touches[0].clientX, e.touches[0].clientY);
       }}
     >
       {/* Intro overlay */}
@@ -83,8 +89,8 @@ export function Hero() {
       </motion.div>
       <div className="absolute inset-0 grid-lines opacity-40" />
       <Particles />
-      <motion.div className="pointer-events-none absolute right-[8%] top-[22%] hidden h-40 w-40 rounded-full border border-primary/40 md:block" style={{ x: fgX, y: fgY }}>
-        <div className="absolute inset-4 rounded-full border border-primary/20 animate-float" />
+      <motion.div className="pointer-events-none absolute right-4 top-24 h-24 w-24 rounded-full border border-primary/40 md:right-[8%] md:top-[22%] md:h-40 md:w-40" style={{ x: fgX, y: fgY }}>
+        <div className="absolute inset-3 rounded-full border border-primary/20 animate-float md:inset-4" />
       </motion.div>
 
       <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-24 md:pb-0">
@@ -344,97 +350,62 @@ function ProjectCard({ p, className }: { p: (typeof PROJECTS)[number]; className
 export function ProjectsShowcase() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref });
+  const isMobile = useIsMobile();
   const isSingle = PROJECTS.length <= 1;
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", isSingle ? "-15%" : "-62%"]);
+  const endX = isMobile ? (isSingle ? "-58%" : "-76%") : (isSingle ? "-15%" : "-62%");
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", endX]);
   const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   return (
-    <>
-      <section ref={ref} className={cn("relative hidden md:block", isSingle ? "h-[180vh]" : "h-[320vh]")}>
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-          <div className="mx-auto mb-10 flex w-full max-w-7xl items-end justify-between px-6">
-            <div>
-              <Eyebrow>Selected Work</Eyebrow>
-              <h2 className="font-display text-6xl font-black leading-[0.95]">IDEAS INTO <span className="text-gradient-red">IMPACT.</span></h2>
-            </div>
-            <div className="h-px w-48 bg-border"><motion.div className="h-px bg-primary" style={{ width: bar }} /></div>
+    <section ref={ref} className={cn("relative", isSingle ? "h-[170vh] md:h-[180vh]" : "h-[280vh] md:h-[320vh]")}>
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+        <div className="mx-auto mb-6 flex w-full max-w-7xl items-end justify-between gap-4 px-6 md:mb-10">
+          <div>
+            <Eyebrow>Selected Work</Eyebrow>
+            <h2 className="font-display text-3xl font-black leading-[0.95] sm:text-5xl md:text-6xl">IDEAS INTO <span className="text-gradient-red">IMPACT.</span></h2>
           </div>
-          <motion.div style={{ x }} className="flex gap-8 pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
-            {PROJECTS.map((p, i) => (
-              <ProjectCard key={p.title} p={p} className={cn("h-[60vh] shrink-0", isSingle ? "w-[58vw] max-w-4xl" : i % 2 ? "w-[42vw]" : "w-[55vw]")} />
-            ))}
-
-            {isSingle && (
-              <div className="group relative flex h-[60vh] w-[45vw] shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/80 p-8 md:p-10 backdrop-blur-md transition-all duration-500 hover:border-primary/50 hover:shadow-[0_15px_35px_-10px_rgba(255,26,26,0.22)]">
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                    <span className="h-2 w-2 rounded-full bg-primary animate-ping" />
-                    <span>IN ACTIVE DEVELOPMENT</span>
-                  </div>
-                  <h3 className="mt-6 font-display text-2xl sm:text-4xl font-black text-white leading-tight">
-                    Next-Gen Scalable Systems & AI Workflows
-                  </h3>
-                  <p className="mt-4 max-w-md text-sm text-zinc-400 leading-relaxed">
-                    Custom high-performance platforms, enterprise mobile apps, and autonomous LLM pipelines currently in active delivery for ambitious brands.
-                  </p>
-                </div>
-                <div className="flex items-center justify-between pt-6 border-t border-white/10">
-                  <span className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-                    Sprint Delivery · 2026
-                  </span>
-                  <button
-                    type="button"
-                    onClick={openProposalModal}
-                    className="inline-flex items-center gap-2 rounded-full bg-white text-zinc-950 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] hover:bg-primary hover:text-white transition-all duration-300 cursor-pointer"
-                  >
-                    <span>Build With Us</span>
-                    <span>→</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <Link to="/projects" className="grid h-[60vh] w-[26vw] shrink-0 place-items-center rounded-3xl border border-dashed border-white/15 transition-all duration-300 hover:border-primary hover:bg-primary/[0.04]">
-              <span className="font-display text-2xl font-bold text-zinc-300 hover:text-white">All Projects →</span>
-            </Link>
-          </motion.div>
+          <div className="h-px w-24 shrink-0 bg-border sm:w-36 md:w-48"><motion.div className="h-px bg-primary" style={{ width: bar }} /></div>
         </div>
-      </section>
-      <section className="px-6 py-20 md:hidden">
-        <Eyebrow>Selected Work</Eyebrow>
-        <h2 className="font-display text-3xl sm:text-4xl font-black">IDEAS INTO <span className="text-gradient-red">IMPACT.</span></h2>
-        <div className="mt-8 space-y-6">
-          {PROJECTS.map((p) => <ProjectCard key={p.title} p={p} className="aspect-[4/5]" />)}
+        <motion.div style={{ x }} className="flex gap-5 pl-6 md:gap-8 md:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
+          {PROJECTS.map((p, i) => (
+            <ProjectCard key={p.title} p={p} className={cn("h-[52vh] shrink-0 sm:h-[58vh] md:h-[60vh]", isSingle ? "w-[84vw] max-w-4xl md:w-[58vw]" : i % 2 ? "w-[78vw] md:w-[42vw]" : "w-[84vw] md:w-[55vw]")} />
+          ))}
 
           {isSingle && (
-            <div className="rounded-3xl border border-white/10 bg-[#0d0d10]/80 p-6 backdrop-blur-md">
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary animate-ping" />
-                <span>IN ACTIVE DEVELOPMENT</span>
+            <div className="group relative flex h-[52vh] w-[82vw] shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/80 p-6 backdrop-blur-md transition-all duration-500 hover:border-primary/50 active:border-primary/50 hover:shadow-[0_15px_35px_-10px_rgba(255,26,26,0.22)] sm:h-[58vh] md:h-[60vh] md:w-[45vw] md:p-10">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                  <span className="h-2 w-2 rounded-full bg-primary animate-ping" />
+                  <span>IN ACTIVE DEVELOPMENT</span>
+                </div>
+                <h3 className="mt-5 font-display text-2xl font-black leading-tight text-white sm:mt-6 sm:text-4xl">
+                  Next-Gen Scalable Systems & AI Workflows
+                </h3>
+                <p className="mt-3 max-w-md text-xs leading-relaxed text-zinc-400 sm:mt-4 sm:text-sm">
+                  Custom high-performance platforms, enterprise mobile apps, and autonomous LLM pipelines currently in active delivery for ambitious brands.
+                </p>
               </div>
-              <h3 className="mt-3 font-display text-xl font-bold text-white">
-                Next-Gen Scalable Systems & AI Workflows
-              </h3>
-              <p className="mt-2 text-xs text-zinc-400 leading-relaxed">
-                Custom high-performance platforms and autonomous pipelines currently in active engineering.
-              </p>
-              <button
-                type="button"
-                onClick={openProposalModal}
-                className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-primary"
-              >
-                <span>Build With Us</span>
-                <span>→</span>
-              </button>
+              <div className="flex items-center justify-between border-t border-white/10 pt-5 md:pt-6">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 sm:text-xs">
+                  Sprint Delivery · 2026
+                </span>
+                <button
+                  type="button"
+                  onClick={openProposalModal}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-950 transition-all duration-300 hover:bg-primary hover:text-white active:bg-primary active:text-white sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.2em]"
+                >
+                  <span>Build With Us</span>
+                  <span>→</span>
+                </button>
+              </div>
             </div>
           )}
-        </div>
-        <div className="mt-8 text-center">
-          <Link to="/projects" className="inline-flex items-center gap-3 rounded-full border px-8 py-3.5 text-sm font-semibold transition-colors hover:border-primary hover:bg-primary/10">
-            View All Projects →
+
+          <Link to="/projects" className="grid h-[52vh] w-[58vw] shrink-0 place-items-center rounded-3xl border border-dashed border-white/15 transition-all duration-300 hover:border-primary hover:bg-primary/[0.04] active:border-primary active:bg-primary/[0.04] sm:h-[58vh] md:h-[60vh] md:w-[26vw]">
+            <span className="font-display text-xl font-bold text-zinc-300 hover:text-white md:text-2xl">All Projects →</span>
           </Link>
-        </div>
-      </section>
-    </>
+        </motion.div>
+      </div>
+    </section>
   );
 }
 
@@ -470,9 +441,9 @@ export function WhyUs() {
           {WHY.map((w, i) => (
             <Reveal key={w.title} delay={i * 0.05}>
               <div className="group relative flex flex-col gap-2 overflow-hidden border-b py-6 md:py-8 md:flex-row md:items-center md:gap-10">
-                <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-red opacity-10 transition-transform duration-700 group-hover:scale-x-100" />
+                <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-red opacity-10 transition-transform duration-700 group-hover:scale-x-100 group-active:scale-x-100" />
                 <span className="relative font-display text-sm text-primary">0{i + 1}</span>
-                <h3 className="relative flex-1 font-display text-2xl sm:text-4xl md:text-6xl font-black transition-transform duration-500 group-hover:translate-x-4">{w.title}</h3>
+                <h3 className="relative flex-1 font-display text-2xl sm:text-4xl md:text-6xl font-black transition-transform duration-500 group-hover:translate-x-4 group-active:translate-x-4">{w.title}</h3>
                 <p className="relative max-w-xs text-sm sm:text-base text-muted-foreground">{w.desc}</p>
               </div>
             </Reveal>
@@ -500,7 +471,7 @@ export function Process() {
             <Eyebrow>Our Process</Eyebrow>
             <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-black leading-[0.95]">FROM SPARK<br />TO <span className="text-gradient-red">SCALE.</span></h2>
             <p className="mt-6 max-w-sm text-sm sm:text-base text-muted-foreground">A proven six-step framework that turns ambition into shipped, measurable results.</p>
-            <div className="mt-10 hidden font-display text-[10rem] font-black leading-none text-outline md:block">0{active + 1}</div>
+            <div className="mt-6 font-display text-6xl font-black leading-none text-outline sm:text-7xl md:mt-10 md:text-[10rem]">0{active + 1}</div>
           </div>
         </div>
         <div ref={ref} className="relative md:col-span-7">

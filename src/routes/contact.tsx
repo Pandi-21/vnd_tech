@@ -1,15 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildPageHead } from "@/lib/seo";
 import { ContactForm, PageHeader } from "@/components/site/sections";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — VND Tech" },
-      { name: "description", content: "Start your project with VND Tech. Tell us about your idea and we'll respond within 24 hours." },
-      { property: "og:title", content: "Contact — VND Tech" },
-      { property: "og:description", content: "Let's build something extraordinary." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "Contact — VND Tech | Start Your Project",
+      description:
+        "Start your project with VND Tech. Share your requirements and our senior engineering team will respond within 24 hours.",
+      path: "/contact",
+      ogTitle: "Contact — VND Tech",
+      ogDescription: "Let's build something extraordinary.",
+      breadcrumbName: "Contact",
+    }),
   component: () => (
     <>
       <PageHeader eyebrow="Contact" title={"LET'S BUILD\nSOMETHING EXTRAORDINARY."} sub="Share a few details and our team will get back to you within one business day." />

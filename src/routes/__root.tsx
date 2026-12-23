@@ -19,6 +19,7 @@ import { Footer } from "@/components/site/Footer";
 import { CursorGlow, SmoothScroll } from "@/components/site/Shell";
 import { ProposalModal } from "@/components/site/ProposalModal";
 import { useRouterState } from "@tanstack/react-router";
+import { DEFAULT_OG_IMAGE, SITE_NAME, getRootSchemas } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -85,13 +86,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VND Tech" },
+      { name: "theme-color", content: "#09090b" },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+      { title: SITE_NAME },
       { name: "description", content: "VND Tech — premium digital engineering." },
-      { name: "author", content: "VND Tech" },
+      { name: "author", content: SITE_NAME },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/logo.png" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:alt", content: "VND Tech — Digital Engineering Studio" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "/logo.png" },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -105,6 +114,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "shortcut icon", href: "/logo.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/logo.png" },
     ],
+    scripts: getRootSchemas().map((schema) => ({
+      type: "application/ld+json",
+      children: JSON.stringify(schema),
+    })),
   }),
   shellComponent: RootShell,
   component: RootComponent,

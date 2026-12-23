@@ -133,7 +133,11 @@ html.lenis, html.lenis body { height: auto; }
     animation: spin-angle 4s linear infinite;
     pointer-events: none;
   }
-  &:hover::before { opacity: 1; }
+  &:hover::before, &:active::before { opacity: 1; }
+  @media (hover: none) {
+    &::before { opacity: 0.45; }
+    &:active::before { opacity: 1; }
+  }
 }
 
 @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }

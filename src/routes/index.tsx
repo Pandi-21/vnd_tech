@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { buildPageHead, getFaqSchema } from "@/lib/seo";
 import {
   AboutSection,
   CtaBand,
@@ -15,14 +16,17 @@ import {
 } from "@/components/site/sections";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "VND Tech — We Build What's Next" },
-      { name: "description", content: "VND Tech crafts premium websites, apps, AI and custom software for ambitious brands." },
-      { property: "og:title", content: "VND Tech — We Build What's Next" },
-      { property: "og:description", content: "Premium digital engineering: web, mobile, AI and custom software." },
-    ],
-  }),
+  head: () =>
+    buildPageHead({
+      title: "VND Tech — We Build What's Next | Digital Engineering Studio",
+      description:
+        "VND Tech crafts high-performance websites, web & mobile apps, AI automation, and custom software for ambitious brands worldwide.",
+      path: "/",
+      ogTitle: "VND Tech — We Build What's Next",
+      ogDescription:
+        "Premium digital engineering: websites, web & mobile apps, AI automation, and custom software.",
+      extraSchemas: [getFaqSchema()],
+    }),
   component: Index,
 });
 
