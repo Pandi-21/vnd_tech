@@ -15,9 +15,9 @@ export const NAV = [
 export const CONTACT = {
   email: "enquiries.vndmedia@gmail.com",
   phone: "+91 88255 08237",
-  address: "Floor F, First, 3, Thiruvalluvar Cross St, Anna Nagar, Palani, Tamil Nadu 624601",
-  mapUrl: "https://maps.google.com/?q=floor+F,+first,+3,+Thiruvalluvar+Cross+St,+Anna+Nagar,+Palani,+Tamil+Nadu+624601",
-  mapEmbedUrl: "https://maps.google.com/maps?q=floor+F,+first,+3,+Thiruvalluvar+Cross+St,+Anna+Nagar,+Palani,+Tamil+Nadu+624601&t=&z=16&ie=UTF8&iwloc=&output=embed",
+  address: "1st Floor, VND Media Group, Palani, Tamil Nadu, India",
+  mapUrl: "https://maps.google.com/?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India",
+  mapEmbedUrl: "https://maps.google.com/maps?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India&t=&z=16&ie=UTF8&iwloc=&output=embed",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com" },
     { label: "Instagram", href: "https://www.instagram.com" },

@@ -91,10 +91,9 @@ export function getRootSchemas() {
       telephone: CONTACT.phone,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Floor F, First, 3, Thiruvalluvar Cross St, Anna Nagar",
+        streetAddress: "1st Floor, VND Media Group",
         addressLocality: "Palani",
         addressRegion: "Tamil Nadu",
-        postalCode: "624601",
         addressCountry: "IN",
       },
       sameAs: CONTACT.socials
