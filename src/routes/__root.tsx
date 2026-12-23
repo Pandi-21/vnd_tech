@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Toaster } from "sonner";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -149,18 +149,15 @@ function RootComponent() {
       <SmoothScroll />
       <CursorGlow />
       <Nav />
-      <AnimatePresence mode="wait">
-        <motion.main
-          key={path}
-          className="relative z-10"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -24 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Outlet />
-        </motion.main>
-      </AnimatePresence>
+      <motion.main
+        key={path}
+        className="relative z-10"
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Outlet />
+      </motion.main>
       <Footer />
       <ProposalModal />
       <Toaster theme="dark" position="bottom-right" />
