@@ -18,13 +18,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () =>
     buildPageHead({
-      title: "VND Tech — We Build What's Next | Digital Engineering Studio",
+      title: "VND Tech — Web, Mobile & Software Engineering Studio",
       description:
-        "VND Tech crafts high-performance websites, web & mobile apps, AI automation, and custom software for ambitious brands worldwide.",
+        "VND Tech builds fast, reliable websites, web & mobile applications, and custom software from Tamil Nadu, India.",
       path: "/",
-      ogTitle: "VND Tech — We Build What's Next",
+      ogTitle: "VND Tech — Digital Engineering Studio",
       ogDescription:
-        "Premium digital engineering: websites, web & mobile apps, AI automation, and custom software.",
+        "Websites, web & mobile applications, custom software, and workflow automation built by senior engineers.",
       extraSchemas: [getFaqSchema()],
     }),
   component: Index,

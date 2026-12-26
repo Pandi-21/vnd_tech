@@ -19,17 +19,16 @@ export const CONTACT = {
   mapUrl: "https://maps.google.com/?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India",
   mapEmbedUrl: "https://maps.google.com/maps?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India&t=&z=16&ie=UTF8&iwloc=&output=embed",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com" },
-    { label: "Instagram", href: "https://www.instagram.com" },
-    { label: "X / Twitter", href: "https://x.com" },
     { label: "WhatsApp", href: "https://wa.me/918825508237" },
+    { label: "Email", href: "mailto:enquiries.vndmedia@gmail.com" },
+    { label: "Google Maps", href: "https://maps.google.com/?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India" },
   ],
 };
 
 export const TESTIMONIALS = [
   {
     quote:
-      "VND Tech transformed our digital shelter and outreach operations completely. Their engineers understood our mission instantly and delivered a reliable, high-performance web platform that doubled our community engagement.",
+      "VND Tech rebuilt our shelter and donor outreach platform from scratch. They understood how our trust operates on the ground and delivered a fast, dependable site that made it much easier for families and supporters to reach us.",
     author: "Dr. S. Ramanathan",
     role: "Director & Trustee",
     org: "Help Homes India",
@@ -39,56 +38,56 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "Working with VND Tech felt like having a dedicated squad of in-house principal engineers. Zero agency bureaucracy, spotless TypeScript contracts, and sub-second page loads. They ship with exceptional speed and discipline.",
+      "We worked directly with the engineers writing our code—no middlemen, no weekly status fluff. Every Friday we had a live staging link to test, and our dashboard load times dropped below a second.",
     author: "Karthik V.",
     role: "Product Lead",
-    org: "Modern FinTech Squad",
+    org: "FinTech Operations",
     rating: 5,
-    tag: "High-Scale Web App",
+    tag: "Web Application",
   },
   {
     quote:
-      "Their craft is obsessive. From cross-platform mobile architecture to automated cloud pipelines, every milestone was delivered ahead of schedule with weekly deployed staging demos. Exactly what ambitious founders need.",
+      "They took our manual WhatsApp and spreadsheet workflow and turned it into a clean internal system with automated alerts. Straightforward communication and zero surprises at handoff.",
     author: "Aravind M.",
-    role: "Technical Co-Founder",
-    org: "Cloud & AI Operations",
+    role: "Co-Founder",
+    org: "Logistics & Automation",
     rating: 5,
-    tag: "Mobile & Automation",
+    tag: "Workflow Automation",
   },
 ];
 
 export const FAQS = [
   {
-    q: "How fast can we kick off a project with VND Tech?",
-    a: "We operate with lean, senior-only squads with no account-manager lag. Once we align on scope and technical requirements, kickoff happens within 48 to 72 hours.",
+    q: "How quickly can we start a project?",
+    a: "Once we agree on scope and deliverables, we kick off within 2 to 3 business days. You talk directly to the engineers building your product.",
   },
   {
-    q: "Who owns the code and intellectual property?",
-    a: "You own 100% of all intellectual property, source code, repositories, and design assets from day one. There is zero vendor lock-in and no proprietary licensing traps.",
+    q: "Who owns the source code and designs?",
+    a: "You do—100% from day one. All repositories, cloud accounts, and design files are handed over with zero vendor lock-in.",
   },
   {
-    q: "How do we communicate and track sprint progress?",
-    a: "We set up a dedicated Slack or WhatsApp channel directly connecting you to the senior engineers building your platform, paired with weekly live deployed staging demos so you see progress in real time.",
+    q: "How do you share progress during development?",
+    a: "We set up a dedicated WhatsApp or Slack channel with the engineering team and share a live staging URL every week so you can test real builds.",
   },
   {
-    q: "What technologies and frameworks do you specialize in?",
-    a: "Our core stack includes React, Next.js, TypeScript, Tailwind CSS, Node.js, Python, PostgreSQL, Flutter, React Native, and serverless edge architecture — engineered for sub-second speed and scale.",
+    q: "What stack do you build with?",
+    a: "Depending on the project, we use React, Next.js, TypeScript, Tailwind CSS, Node.js, Python, PostgreSQL, Flutter, and React Native—choosing proven tools over hype.",
   },
   {
-    q: "Do you offer post-launch support and SLAs?",
-    a: "Yes. Every delivery includes comprehensive post-launch warranty, documentation, and optional 24/7 dedicated engineering support retained for continuous feature releases.",
+    q: "Do you handle maintenance after launch?",
+    a: "Yes. Every launch includes a post-release warranty window and documentation, plus optional ongoing support for feature updates and monitoring.",
   },
 ];
 
 export const SERVICES = [
-  { n: "01", title: "Website Development", desc: "High-performance, cinematic websites engineered for speed and conversion." },
-  { n: "02", title: "Web Applications", desc: "Scalable, secure web platforms built on modern cloud architecture." },
-  { n: "03", title: "Mobile Apps", desc: "Native-feel iOS and Android experiences people love to open." },
-  { n: "04", title: "UI/UX Design", desc: "Research-driven interfaces with premium, intentional detail." },
-  { n: "05", title: "Custom Software", desc: "Tailored systems that fit your operations — not the other way around." },
-  { n: "06", title: "AI & Automation", desc: "Intelligent workflows and AI products that multiply your team." },
-  { n: "07", title: "Digital Solutions", desc: "End-to-end digital transformation from strategy to scale." },
-  { n: "08", title: "Tech Consulting", desc: "Architecture, roadmaps and technical leadership on demand." },
+  { n: "01", title: "Website Development", desc: "Fast, responsive company and product websites built for clarity and search." },
+  { n: "02", title: "Web Applications", desc: "Custom dashboards, portals, and SaaS platforms engineered for reliability." },
+  { n: "03", title: "Mobile Apps", desc: "Cross-platform iOS and Android apps with smooth native performance." },
+  { n: "04", title: "UI/UX Design", desc: "Clean, practical interfaces designed around how real users navigate." },
+  { n: "05", title: "Custom Software", desc: "Internal tools and billing/operations software tailored to your workflow." },
+  { n: "06", title: "AI & Automation", desc: "Practical LLM integrations and workflow automation that save team hours." },
+  { n: "07", title: "Cloud & Deployment", desc: "CI/CD pipelines, hosting setup, and performance tuning for production." },
+  { n: "08", title: "Tech Consulting", desc: "Architecture reviews, stack selection, and hands-on technical guidance." },
 ];
 
 export const ABOUT_IMG = p3;
@@ -101,34 +100,29 @@ export const PROJECTS = [
     url: "https://www.helphomesindia.org/",
     img: helphomesHero,
   },
-  /*
-  { title: "Pulse Mobile", cat: "Mobile · UI/UX", desc: "A wellness app with immersive motion and adaptive interfaces.", img: p2 },
-  { title: "Synapse AI", cat: "AI · Automation", desc: "Neural workflow engine automating enterprise operations.", img: p3 },
-  { title: "Vertex Studio", cat: "Brand · Website", desc: "A cinematic digital flagship for a creative technology studio.", img: hero },
-  */
 ];
 
 export const STATS = [
-  { value: 3, suffix: "+", label: "Projects Delivered" },
-  { value: 99, suffix: "%", label: "Client Satisfaction" },
-  { value: 15, suffix: "+", label: "Modern Tech Stacks" },
-  { value: 24, suffix: "/7", label: "Dedicated Support" },
+  { value: 100, suffix: "%", label: "Code & IP Ownership" },
+  { value: 48, suffix: "h", label: "Project Kickoff" },
+  { value: 15, suffix: "+", label: "Production Technologies" },
+  { value: 24, suffix: "/7", label: "Post-Launch Support" },
 ];
 
 export const WHY = [
-  { title: "Innovation First", desc: "We chase what's next, not what's safe." },
-  { title: "Modern Technology", desc: "Cutting-edge stacks, future-proof by design." },
-  { title: "User-Centric", desc: "Every pixel earns its place for real people." },
-  { title: "Scalable Solutions", desc: "Built to grow from day one to millions." },
-  { title: "Quality & Performance", desc: "Obsessive craft, measured in milliseconds." },
-  { title: "Reliable Support", desc: "A partner long after launch day." },
+  { title: "Direct Engineering", desc: "You speak with the people writing the code—no account-manager layers." },
+  { title: "Proven Stack", desc: "Reliable, well-supported frameworks chosen for long-term maintainability." },
+  { title: "Built for Real Users", desc: "Clear layouts and fast load times over unnecessary visual clutter." },
+  { title: "Clean Architecture", desc: "Modular TypeScript and APIs that your future team can easily extend." },
+  { title: "Weekly Live Demos", desc: "Testable staging deployments every week instead of static slide decks." },
+  { title: "Long-Term Support", desc: "Documentation, handover training, and ongoing maintenance after launch." },
 ];
 
 export const PROCESS = [
-  { n: "01", title: "Discover", desc: "We immerse in your business, users and ambitions." },
-  { n: "02", title: "Strategize", desc: "A clear roadmap with priorities and measurable goals." },
-  { n: "03", title: "Design", desc: "Interfaces and systems crafted with precision." },
-  { n: "04", title: "Develop", desc: "Clean, scalable engineering in rapid iterations." },
-  { n: "05", title: "Launch", desc: "Rigorous testing and a flawless go-live." },
-  { n: "06", title: "Evolve", desc: "Continuous optimisation as you grow." },
+  { n: "01", title: "Discover", desc: "Understand your business, constraints, and what success looks like." },
+  { n: "02", title: "Scope", desc: "Define clear milestones, timelines, and technical architecture." },
+  { n: "03", title: "Design", desc: "Wireframes and UI systems focused on usability and brand fit." },
+  { n: "04", title: "Build", desc: "Iterative development with weekly staging links you can test." },
+  { n: "05", title: "Ship", desc: "Cross-device QA, performance checks, and production deployment." },
+  { n: "06", title: "Support", desc: "Monitoring, bug fixes, and continuous improvements post-launch." },
 ];

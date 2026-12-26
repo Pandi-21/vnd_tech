@@ -15,7 +15,7 @@ export const Route = createFileRoute("/services")({
     }),
   component: () => (
     <>
-      <PageHeader eyebrow="Services" title={"WHAT WE\nENGINEER."} sub="Eight disciplines, one team. From first sketch to global scale, we cover the full product lifecycle." />
+      <PageHeader eyebrow="Services" title={"WHAT WE\nBUILD."} sub="Eight core capabilities under one roof—from product design and web platforms to mobile apps and automation." />
       <ServicesGrid />
       <Process />
       <CtaBand />

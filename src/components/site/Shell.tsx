@@ -21,24 +21,14 @@ export function SmoothScroll() {
 }
 
 export function CursorGlow() {
-  useEffect(() => {
-    const el = document.getElementById("cursor-glow");
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const move = (x: number, y: number) => {
-      const half = el.offsetWidth / 2 || 250;
-      el.style.transform = `translate(${x - half}px, ${y - half}px)`;
-    };
-    move(window.innerWidth * 0.5, window.innerHeight * 0.35);
-    const onPointer = (e: PointerEvent) => move(e.clientX, e.clientY);
-    const onTouch = (e: TouchEvent) => {
-      if (e.touches[0]) move(e.touches[0].clientX, e.touches[0].clientY);
-    };
-    window.addEventListener("pointermove", onPointer, { passive: true });
-    window.addEventListener("touchmove", onTouch, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onPointer);
-      window.removeEventListener("touchmove", onTouch);
-    };
-  }, []);
-  return <div id="cursor-glow" aria-hidden className="pointer-events-none fixed left-0 top-0 z-0 h-[320px] w-[320px] rounded-full ambient-red opacity-25 transition-transform duration-300 ease-out md:h-[500px] md:w-[500px]" />;
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-x-0 top-0 z-0 h-[420px] opacity-20"
+      style={{
+        background:
+          "radial-gradient(60% 100% at 50% 0%, color-mix(in oklab, var(--primary) 24%, transparent), transparent 75%)",
+      }}
+    />
+  );
 }

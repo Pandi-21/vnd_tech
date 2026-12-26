@@ -28,26 +28,16 @@ import {
 
 /* ---------------- HERO ---------------- */
 export function Hero() {
-  const [intro, setIntro] = useState(true);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 50, damping: 20 });
   const sy = useSpring(my, { stiffness: 50, damping: 20 });
-  const bgX = useTransform(sx, (v) => v * -30);
-  const bgY = useTransform(sy, (v) => v * -30);
-  const fgX = useTransform(sx, (v) => v * 50);
-  const fgY = useTransform(sy, (v) => v * 50);
+  const bgX = useTransform(sx, (v) => v * -20);
+  const bgY = useTransform(sy, (v) => v * -20);
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
-
-  useEffect(() => {
-    const t = setTimeout(() => setIntro(false), 2200);
-    return () => clearTimeout(t);
-  }, []);
-
-  const d = intro ? 2.3 : 0.1;
+  const fade = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   const updateParallax = (clientX: number, clientY: number) => {
     mx.set(clientX / window.innerWidth - 0.5);
@@ -57,73 +47,49 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[100svh] items-center overflow-hidden"
+      className="relative flex min-h-[92svh] items-center overflow-hidden"
       onPointerMove={(e) => updateParallax(e.clientX, e.clientY)}
       onTouchMove={(e) => {
         if (e.touches[0]) updateParallax(e.touches[0].clientX, e.touches[0].clientY);
       }}
     >
-      {/* Intro overlay */}
-      <motion.div
-        className="pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-background"
-        initial={{ opacity: 1 }}
-        animate={{ opacity: intro ? 1 : 0 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        aria-hidden
-      >
-        <motion.div
-          className="relative overflow-hidden font-display text-7xl font-black tracking-tighter md:text-9xl"
-          initial={{ opacity: 0, scale: 0.9, filter: "blur(20px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          VND
-          <span className="absolute inset-y-0 left-0 w-1/3 animate-sweep bg-gradient-to-r from-transparent via-primary/70 to-transparent mix-blend-screen" />
-        </motion.div>
-      </motion.div>
-
       <motion.div className="absolute inset-0" style={{ x: bgX, y: bgY, scale, opacity: fade }}>
-        <img src={heroImg} alt="" width={1920} height={1088} className="h-full w-full scale-110 object-cover opacity-70" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/30 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent" />
-      </motion.div>
-      <div className="absolute inset-0 grid-lines opacity-40" />
-      <Particles />
-      <motion.div className="pointer-events-none absolute right-4 top-24 h-24 w-24 rounded-full border border-primary/40 md:right-[8%] md:top-[22%] md:h-40 md:w-40" style={{ x: fgX, y: fgY }}>
-        <div className="absolute inset-3 rounded-full border border-primary/20 animate-float md:inset-4" />
+        <img src={heroImg} alt="" width={1920} height={1088} className="h-full w-full scale-105 object-cover opacity-55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/40 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/55 to-transparent" />
       </motion.div>
 
-      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-24 md:pb-0">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d, duration: 0.8 }}>
-          <Eyebrow>VND Tech — Digital Engineering</Eyebrow>
+      <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-28 md:pb-0">
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <Eyebrow>VND Tech · Palani, India</Eyebrow>
         </motion.div>
         <SplitText
           as="h1"
-          text={"WE BUILD\nWHAT'S NEXT."}
-          delay={d + 0.1}
-          className="font-display text-[13vw] sm:text-[11vw] font-black leading-[0.9] tracking-tighter md:text-[7.8vw] lg:text-[7.2vw] xl:text-[88px] [&>span:last-child]:text-gradient-red"
+          text={"SOFTWARE BUILT\nTO PERFORM."}
+          delay={0.08}
+          className="font-display text-[11.5vw] sm:text-[9.5vw] font-extrabold leading-[0.94] tracking-tight md:text-[7vw] lg:text-[6.2vw] xl:text-[84px] [&>span:last-child]:text-gradient-red"
         />
         <motion.p
-          className="mt-8 max-w-xl text-lg text-muted-foreground md:text-xl"
-          initial={{ opacity: 0, y: 30 }}
+          className="mt-7 max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: d + 0.9, duration: 1 }}
+          transition={{ delay: 0.25, duration: 0.6 }}
         >
-          Transforming ideas into powerful digital experiences through technology, innovation, and creativity.
+          We design and engineer fast web platforms, mobile apps, and custom internal systems—built directly by senior engineers with zero agency bloat.
         </motion.p>
-        <motion.div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: d + 1.1, duration: 1 }}>
+        <motion.div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.6 }}>
           <Magnetic className="w-full sm:w-auto">
-            <Link to="/services" className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-red px-8 py-4 font-semibold text-primary-foreground shadow-glow-lg transition-transform hover:scale-105 sm:w-auto">
-              Explore Our Solutions <span className="transition-transform group-hover:translate-x-1">→</span>
+            <Link to="/services" className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-red px-8 py-4 font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03] sm:w-auto">
+              Explore Services <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </Magnetic>
           <Magnetic className="w-full sm:w-auto">
             <button
               type="button"
               onClick={openProposalModal}
-              className="inline-flex w-full items-center justify-center rounded-full border px-8 py-4 font-semibold transition-colors hover:border-primary hover:bg-primary/10 sm:w-auto cursor-pointer"
+              className="inline-flex w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.02] px-8 py-4 font-semibold transition-colors hover:border-primary hover:bg-primary/10 sm:w-auto cursor-pointer"
             >
-              Let's Work Together
+              Start a Project
             </button>
           </Magnetic>
         </motion.div>
@@ -132,30 +98,15 @@ export function Hero() {
   );
 }
 
-function Particles() {
-  const [dots, setDots] = useState<{ l: number; t: number; s: number; d: number }[]>([]);
-  useEffect(() => {
-    setDots(Array.from({ length: 28 }, () => ({ l: Math.random() * 100, t: Math.random() * 100, s: Math.random() * 3 + 1, d: Math.random() * 6 })));
-  }, []);
-  return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden>
-      {dots.map((p, i) => (
-        <span key={i} className="absolute rounded-full bg-primary animate-float" style={{ left: `${p.l}%`, top: `${p.t}%`, width: p.s, height: p.s, animationDelay: `${p.d}s`, opacity: 0.6, boxShadow: "var(--glow-red)" }} />
-      ))}
-    </div>
-  );
-}
-
 /* ---------------- PAGE HEADER ---------------- */
 export function PageHeader({ eyebrow, title, sub }: { eyebrow: string; title: string; sub: string }) {
   return (
-    <section className="relative overflow-hidden pb-16 pt-32 sm:pt-40 md:pt-48">
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[600px] w-[600px] ambient-red opacity-50" />
-      <div className="absolute inset-0 grid-lines opacity-30" />
+    <section className="relative overflow-hidden pb-16 pt-32 sm:pt-40 md:pt-44">
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] ambient-red opacity-35" />
       <div className="relative mx-auto max-w-7xl px-6">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <SplitText as="h1" text={title} className="font-display text-4xl sm:text-6xl md:text-8xl font-black leading-[0.95]" stagger={0.02} />
-        <Reveal delay={0.4}><p className="mt-8 max-w-2xl text-base sm:text-lg text-muted-foreground">{sub}</p></Reveal>
+        <SplitText as="h1" text={title} className="font-display text-4xl sm:text-6xl md:text-8xl font-extrabold leading-[0.98]" stagger={0.08} />
+        <Reveal delay={0.18}><p className="mt-8 max-w-2xl text-base sm:text-lg text-muted-foreground">{sub}</p></Reveal>
       </div>
     </section>
   );
@@ -189,10 +140,10 @@ export function AboutSection({ full = false }: { full?: boolean }) {
       <div className="relative mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-12">
         <div className="md:col-span-7">
           <Eyebrow>About VND Tech</Eyebrow>
-          <SplitText as="h2" text={"BEYOND TECHNOLOGY.\nWE CREATE POSSIBILITIES."} className="font-display text-4xl font-black leading-[0.95] md:text-6xl" stagger={0.015} />
-          <Reveal delay={0.2}>
-            <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              VND Tech is a digital engineering studio for ambitious brands. We blend strategy, design and engineering to craft products that feel inevitable — fast, beautiful and built to last.
+          <SplitText as="h2" text={"SMALL SENIOR TEAM.\nZERO AGENCY BLOAT."} className="font-display text-4xl font-extrabold leading-[0.98] md:text-6xl" stagger={0.08} />
+          <Reveal delay={0.15}>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              VND Tech is an independent product and software studio. We pair practical UI design with clean full-stack engineering so your website, app, or internal tool ships fast and stays maintainable.
             </p>
           </Reveal>
           {full && (
@@ -281,26 +232,26 @@ export function ServicesGrid({ limit }: { limit?: number }) {
           <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
               <Eyebrow>What We Do</Eyebrow>
-              <SplitText as="h2" text={"SERVICES THAT\nMOVE THE NEEDLE."} className="font-display text-4xl font-black leading-[0.95] md:text-6xl" stagger={0.015} />
+              <SplitText as="h2" text={"WHAT WE\nDESIGN & BUILD."} className="font-display text-4xl font-extrabold leading-[0.98] md:text-6xl" stagger={0.08} />
             </div>
-            <Link to="/services" className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground hover:text-primary">All Services →</Link>
+            <Link to="/services" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground hover:text-primary">All Services →</Link>
           </div>
         )}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {list.map((s, i) => (
-            <Reveal key={s.n} delay={(i % 4) * 0.1}>
+            <Reveal key={s.n} delay={(i % 4) * 0.08}>
               <Link to="/services" className="block h-full cursor-pointer focus:outline-none">
-                <TiltCard className="group border-animated relative h-full overflow-hidden rounded-[2rem] rounded-tr-none border bg-card/60 p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/50 hover:shadow-glow-lg">
+                <TiltCard className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-card/70 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:bg-card">
                   <div className="relative flex items-start justify-between">
-                    <div className="grid h-14 w-14 place-items-center rounded-2xl border bg-background transition-all duration-500 group-hover:rotate-12 group-hover:border-primary group-hover:bg-gradient-red">
-                      <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-primary stroke-[1.5] transition-colors group-hover:stroke-primary-foreground">{ICONS[Number(s.n) - 1]}</svg>
+                    <div className="grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-background transition-colors duration-300 group-hover:border-primary group-hover:bg-gradient-red">
+                      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-primary stroke-[1.5] transition-colors group-hover:stroke-primary-foreground">{ICONS[Number(s.n) - 1]}</svg>
                     </div>
-                    <span className="font-display text-sm text-muted-foreground">{s.n}</span>
+                    <span className="font-mono text-xs text-muted-foreground">{s.n}</span>
                   </div>
-                  <h3 className="relative mt-12 font-display text-xl font-bold transition-colors group-hover:text-white">{s.title}</h3>
-                  <p className="relative mt-3 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-zinc-300">{s.desc}</p>
-                  <div className="relative mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary opacity-70 transition-all duration-500 group-hover:gap-4 group-hover:opacity-100">
-                    Explore Service <span>→</span>
+                  <h3 className="relative mt-10 font-display text-xl font-bold transition-colors group-hover:text-white">{s.title}</h3>
+                  <p className="relative mt-2.5 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-zinc-300">{s.desc}</p>
+                  <div className="relative mt-7 flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-primary opacity-75 transition-all duration-300 group-hover:gap-3 group-hover:opacity-100">
+                    Explore <span>→</span>
                   </div>
                 </TiltCard>
               </Link>
@@ -361,7 +312,7 @@ export function ProjectsShowcase() {
         <div className="mx-auto mb-6 flex w-full max-w-7xl items-end justify-between gap-4 px-6 md:mb-10">
           <div>
             <Eyebrow>Selected Work</Eyebrow>
-            <h2 className="font-display text-3xl font-black leading-[0.95] sm:text-5xl md:text-6xl">IDEAS INTO <span className="text-gradient-red">IMPACT.</span></h2>
+            <h2 className="font-display text-3xl font-extrabold leading-[0.98] sm:text-5xl md:text-6xl">SHIPPED <span className="text-gradient-red">WORK.</span></h2>
           </div>
           <div className="h-px w-24 shrink-0 bg-border sm:w-36 md:w-48"><motion.div className="h-px bg-primary" style={{ width: bar }} /></div>
         </div>
@@ -371,27 +322,27 @@ export function ProjectsShowcase() {
           ))}
 
           {isSingle && (
-            <div className="group relative flex h-[52vh] w-[82vw] shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/80 p-6 backdrop-blur-md transition-all duration-500 hover:border-primary/50 active:border-primary/50 hover:shadow-[0_15px_35px_-10px_rgba(255,26,26,0.22)] sm:h-[58vh] md:h-[60vh] md:w-[45vw] md:p-10">
+            <div className="group relative flex h-[52vh] w-[82vw] shrink-0 flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/85 p-6 backdrop-blur-md transition-all duration-300 hover:border-primary/50 sm:h-[58vh] md:h-[60vh] md:w-[45vw] md:p-10">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                  <span className="h-2 w-2 rounded-full bg-primary animate-ping" />
-                  <span>IN ACTIVE DEVELOPMENT</span>
+                <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] font-medium text-primary">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span>OPEN FOR NEW BUILDS</span>
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-black leading-tight text-white sm:mt-6 sm:text-4xl">
-                  Next-Gen Scalable Systems & AI Workflows
+                <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight text-white sm:mt-6 sm:text-4xl">
+                  Have a Product or Platform in Mind?
                 </h3>
                 <p className="mt-3 max-w-md text-xs leading-relaxed text-zinc-400 sm:mt-4 sm:text-sm">
-                  Custom high-performance platforms, enterprise mobile apps, and autonomous LLM pipelines currently in active delivery for ambitious brands.
+                  We partner with founders, trusts, and growing teams to take web platforms, mobile apps, and automation tools from architecture to production.
                 </p>
               </div>
               <div className="flex items-center justify-between border-t border-white/10 pt-5 md:pt-6">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500 sm:text-xs">
-                  Sprint Delivery · 2026
+                  Direct Engineering · Palani
                 </span>
                 <button
                   type="button"
                   onClick={openProposalModal}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-950 transition-all duration-300 hover:bg-primary hover:text-white active:bg-primary active:text-white sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.2em]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-950 transition-colors duration-200 hover:bg-primary hover:text-white sm:px-5 sm:py-2.5 sm:text-xs"
                 >
                   <span>Build With Us</span>
                   <span>→</span>
@@ -436,14 +387,14 @@ export function WhyUs() {
       <div className="pointer-events-none absolute right-0 top-1/3 h-[600px] w-[600px] ambient-red opacity-40" />
       <div className="relative mx-auto max-w-7xl px-6">
         <Eyebrow>Why VND Tech</Eyebrow>
-        <SplitText as="h2" text={"BUILT DIFFERENT.\nBUILT FOR THE FUTURE."} className="font-display text-3xl sm:text-5xl md:text-7xl font-black leading-[0.95]" stagger={0.015} />
+        <SplitText as="h2" text={"HOW WE\nWORK WITH YOU."} className="font-display text-3xl sm:text-5xl md:text-7xl font-extrabold leading-[0.98]" stagger={0.08} />
         <div className="mt-12 md:mt-16 border-t">
           {WHY.map((w, i) => (
-            <Reveal key={w.title} delay={i * 0.05}>
+            <Reveal key={w.title} delay={i * 0.04}>
               <div className="group relative flex flex-col gap-2 overflow-hidden border-b py-6 md:py-8 md:flex-row md:items-center md:gap-10">
-                <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-red opacity-10 transition-transform duration-700 group-hover:scale-x-100 group-active:scale-x-100" />
-                <span className="relative font-display text-sm text-primary">0{i + 1}</span>
-                <h3 className="relative flex-1 font-display text-2xl sm:text-4xl md:text-6xl font-black transition-transform duration-500 group-hover:translate-x-4 group-active:translate-x-4">{w.title}</h3>
+                <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-red opacity-10 transition-transform duration-500 group-hover:scale-x-100 group-active:scale-x-100" />
+                <span className="relative font-mono text-sm text-primary">0{i + 1}</span>
+                <h3 className="relative flex-1 font-display text-2xl sm:text-4xl md:text-5xl font-bold transition-transform duration-300 group-hover:translate-x-3 group-active:translate-x-3">{w.title}</h3>
                 <p className="relative max-w-xs text-sm sm:text-base text-muted-foreground">{w.desc}</p>
               </div>
             </Reveal>
@@ -469,9 +420,9 @@ export function Process() {
         <div className="md:col-span-5">
           <div className="md:sticky md:top-32">
             <Eyebrow>Our Process</Eyebrow>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-black leading-[0.95]">FROM SPARK<br />TO <span className="text-gradient-red">SCALE.</span></h2>
-            <p className="mt-6 max-w-sm text-sm sm:text-base text-muted-foreground">A proven six-step framework that turns ambition into shipped, measurable results.</p>
-            <div className="mt-6 font-display text-6xl font-black leading-none text-outline sm:text-7xl md:mt-10 md:text-[10rem]">0{active + 1}</div>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-extrabold leading-[0.98]">FROM BRIEF<br />TO <span className="text-gradient-red">PRODUCTION.</span></h2>
+            <p className="mt-6 max-w-sm text-sm sm:text-base text-muted-foreground">A clear six-step workflow that keeps scope, design, and engineering aligned every week.</p>
+            <div className="mt-6 font-mono text-6xl font-bold leading-none text-outline sm:text-7xl md:mt-10 md:text-[9rem]">0{active + 1}</div>
           </div>
         </div>
         <div ref={ref} className="relative md:col-span-7">
@@ -518,8 +469,8 @@ export function TechStackTicker() {
       <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-24 bg-gradient-to-l from-[#070709] to-transparent" />
 
       <div className="mb-4 text-center">
-        <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-zinc-500">
-          Engineered With Modern Enterprise Stacks
+        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-zinc-500">
+          Core Engineering Stack
         </span>
       </div>
 
@@ -551,16 +502,16 @@ export function Testimonials() {
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div>
-            <Eyebrow>Client Impact & Trust</Eyebrow>
+            <Eyebrow>Client Feedback</Eyebrow>
             <SplitText
               as="h2"
-              text={"PROVEN RESULTS.\nVERIFIED TRUST."}
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95]"
-              stagger={0.015}
+              text={"TRUSTED BY\nREAL TEAMS."}
+              className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[0.98]"
+              stagger={0.08}
             />
           </div>
           <p className="max-w-md text-sm sm:text-base text-zinc-400">
-            Real feedback from ambitious founders, directors, and technical teams we partner with across web, mobile, and social impact platforms.
+            Feedback from organizations, founders, and product leads we have built web, mobile, and automation systems with.
           </p>
         </div>
 
@@ -632,12 +583,12 @@ export function FaqSection() {
       <div className="pointer-events-none absolute right-0 bottom-0 h-[500px] w-[500px] ambient-red opacity-25" />
       <div className="relative mx-auto max-w-5xl px-6">
         <div className="text-center mb-16">
-          <Eyebrow>FREQUENTLY ASKED QUESTIONS</Eyebrow>
+          <Eyebrow>FAQ</Eyebrow>
           <SplitText
             as="h2"
-            text={"COMMON QUESTIONS.\nCLEAR ANSWERS."}
-            className="font-display text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95]"
-            stagger={0.015}
+            text={"FREQUENTLY\nASKED."}
+            className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[0.98]"
+            stagger={0.08}
           />
           <p className="mt-4 mx-auto max-w-xl text-sm sm:text-base text-zinc-400">
             Everything you need to know about our engineering squads, kickoff timelines, deliverables, and IP ownership.
@@ -708,7 +659,7 @@ export function CtaBand() {
     <section className="relative overflow-hidden py-24 text-center md:py-44">
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 ambient-red" />
       <div className="relative mx-auto max-w-5xl px-6">
-        <SplitText as="h2" text={"LET'S BUILD\nSOMETHING EXTRAORDINARY."} className="font-display text-3xl sm:text-5xl md:text-7xl font-black leading-[0.95]" stagger={0.015} />
+        <SplitText as="h2" text={"READY TO SHIP\nYOUR NEXT BUILD?"} className="font-display text-3xl sm:text-5xl md:text-7xl font-extrabold leading-[0.98]" stagger={0.08} />
         <Reveal delay={0.3} className="mt-10 md:mt-12">
           <Magnetic className="w-full sm:w-auto">
             <button

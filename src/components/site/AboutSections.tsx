@@ -55,14 +55,14 @@ export function AboutHero() {
 
         <SplitText
           as="h1"
-          text={"BEYOND CODE.\nWE SHAPE WHAT'S NEXT."}
-          className="font-display text-4xl sm:text-6xl md:text-8xl font-black leading-[0.92] tracking-tighter"
-          stagger={0.015}
+          text={"ENGINEERING\nWITH CLARITY."}
+          className="font-display text-4xl sm:text-6xl md:text-8xl font-extrabold leading-[0.95] tracking-tight"
+          stagger={0.08}
         />
 
-        <Reveal delay={0.25} className="mt-8 max-w-3xl">
+        <Reveal delay={0.15} className="mt-8 max-w-3xl">
           <p className="text-lg sm:text-xl text-zinc-300 leading-relaxed font-normal">
-            VND Tech is a future-focused digital engineering studio. Founded on a singular belief: world-class software and cinematic digital experiences should never be compromised by bloated agency bureaucracy. From our studio in Tamil Nadu, we engineer high-performance web platforms, cross-platform mobile apps, and autonomous AI systems for ambitious companies worldwide.
+            VND Tech is an independent software and product engineering studio based in Palani, Tamil Nadu. We work as a compact, senior team—building web platforms, mobile apps, and internal automation systems without agency overhead or handoff layers.
           </p>
         </Reveal>
       </div>

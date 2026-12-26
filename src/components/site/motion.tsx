@@ -8,11 +8,10 @@ export function SplitText({
   text,
   className,
   delay = 0,
-  stagger = 0.035,
+  stagger = 0.06,
   as: Tag = "span",
 }: { text: string; className?: string; delay?: number; stagger?: number; as?: "span" | "h1" | "h2" }) {
   const lines = text.split("\n");
-  let i = 0;
   const MotionTag = motion[Tag];
   return (
     <MotionTag
@@ -23,27 +22,20 @@ export function SplitText({
       aria-label={text.replace(/\n/g, " ")}
     >
       {lines.map((line, li) => (
-        <span key={li} className="block overflow-hidden pb-[0.08em]" aria-hidden>
-          {line.split(" ").map((word, wi, words) => (
-            <span key={wi} className="inline-block whitespace-nowrap">
-              {word.split("").map((ch) => {
-                const idx = i++;
-                return (
-                  <motion.span
-                    key={idx}
-                    className="inline-block"
-                    variants={{
-                      hidden: { y: "110%", opacity: 0, rotateX: -60 },
-                      show: { y: 0, opacity: 1, rotateX: 0, transition: { duration: 0.9, ease, delay: delay + idx * stagger } },
-                    }}
-                  >
-                    {ch}
-                  </motion.span>
-                );
-              })}
-              {wi < words.length - 1 && <span className="inline-block">&nbsp;</span>}
-            </span>
-          ))}
+        <span key={li} className="block overflow-hidden pb-[0.06em]" aria-hidden>
+          <motion.span
+            className="block"
+            variants={{
+              hidden: { y: "100%", opacity: 0 },
+              show: {
+                y: 0,
+                opacity: 1,
+                transition: { duration: 0.6, ease, delay: delay + li * stagger },
+              },
+            }}
+          >
+            {line}
+          </motion.span>
         </span>
       ))}
     </MotionTag>
@@ -103,8 +95,8 @@ export function TiltCard({ children, className }: { children: ReactNode; classNa
     const r = ref.current.getBoundingClientRect();
     const px = (clientX - r.left) / r.width;
     const py = (clientY - r.top) / r.height;
-    ry.set((px - 0.5) * 12);
-    rx.set(-(py - 0.5) * 12);
+    ry.set((px - 0.5) * 4);
+    rx.set(-(py - 0.5) * 4);
     setGlow({ x: px * 100, y: py * 100 });
   };
   const resetTilt = () => { rx.set(0); ry.set(0); };
@@ -144,8 +136,8 @@ export function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <div className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-      <span className="h-px w-10 bg-primary" />
+    <div className="mb-5 flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.22em] text-primary">
+      <span className="h-px w-8 bg-primary" />
       {children}
     </div>
   );

@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-4">
           <div>
             <Logo />
-            <p className="mt-5 max-w-xs text-sm text-muted-foreground">We build what's next — premium digital products engineered for the future.</p>
+            <p className="mt-5 max-w-xs text-sm text-muted-foreground">Web platforms, mobile apps, and custom software engineered from Palani, Tamil Nadu.</p>
           </div>
           <div>
             <h4 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-primary">Navigate</h4>
@@ -56,19 +56,12 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <motion.div
-          className="mt-20 select-none text-center font-display text-[22vw] font-black leading-[0.8] tracking-tighter text-outline md:text-[18vw]"
-          initial={{ y: "40%", opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          aria-hidden
-        >
-          VND
-        </motion.div>
+        <div className="mt-14 select-none text-center font-display text-[14vw] font-extrabold leading-[0.85] tracking-tight text-outline opacity-35 md:text-[11vw]" aria-hidden>
+          VND TECH
+        </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t py-6 text-xs text-muted-foreground md:flex-row">
           <span>© {new Date().getFullYear()} VND Tech. All rights reserved.</span>
-          {/* <span>Crafted for the future.</span> */}
+          <span className="font-mono text-[11px] text-zinc-500">Palani, Tamil Nadu · India</span>
         </div>
       </div>
     </footer>

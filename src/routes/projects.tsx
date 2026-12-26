@@ -15,7 +15,7 @@ export const Route = createFileRoute("/projects")({
     }),
   component: () => (
     <>
-      <PageHeader eyebrow="Our Work" title={"IDEAS INTO\nIMPACT."} sub="A selection of products we've designed and engineered with partners around the world." />
+      <PageHeader eyebrow="Selected Work" title={"RECENT\nPROJECTS."} sub="Real platforms and digital products we have designed, built, and shipped with our partners." />
       <ProjectsGrid />
       <CtaBand />
     </>

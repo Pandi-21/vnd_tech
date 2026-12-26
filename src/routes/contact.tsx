@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contact")({
     }),
   component: () => (
     <>
-      <PageHeader eyebrow="Contact" title={"LET'S BUILD\nSOMETHING EXTRAORDINARY."} sub="Share a few details and our team will get back to you within one business day." />
+      <PageHeader eyebrow="Contact" title={"START A\nCONVERSATION."} sub="Tell us what you are building and our engineering team will reply within one business day." />
       <ContactForm />
     </>
   ),
