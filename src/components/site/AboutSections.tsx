@@ -56,7 +56,7 @@ export function AboutHero() {
         <SplitText
           as="h1"
           text={"ENGINEERING\nWITH CLARITY."}
-          className="font-display text-4xl sm:text-6xl md:text-8xl font-extrabold leading-[0.95] tracking-tight"
+          className="font-display text-3xl sm:text-5xl md:text-7xl font-extrabold leading-[1.02] tracking-tight"
           stagger={0.08}
         />
 

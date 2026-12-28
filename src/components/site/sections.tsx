@@ -67,7 +67,7 @@ export function Hero() {
           as="h1"
           text={"SOFTWARE BUILT\nTO PERFORM."}
           delay={0.08}
-          className="font-display text-[11.5vw] sm:text-[9.5vw] font-extrabold leading-[0.94] tracking-tight md:text-[7vw] lg:text-[6.2vw] xl:text-[84px] [&>span:last-child]:text-gradient-red"
+          className="font-display text-[clamp(2.15rem,8.2vw,5.25rem)] font-extrabold leading-[0.98] tracking-tight [&>span:last-child]:text-gradient-red"
         />
         <motion.p
           className="mt-7 max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg"
@@ -105,7 +105,7 @@ export function PageHeader({ eyebrow, title, sub }: { eyebrow: string; title: st
       <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] ambient-red opacity-35" />
       <div className="relative mx-auto max-w-7xl px-6">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <SplitText as="h1" text={title} className="font-display text-4xl sm:text-6xl md:text-8xl font-extrabold leading-[0.98]" stagger={0.08} />
+        <SplitText as="h1" text={title} className="font-display text-3xl sm:text-5xl md:text-7xl font-extrabold leading-[0.98]" stagger={0.08} />
         <Reveal delay={0.18}><p className="mt-8 max-w-2xl text-base sm:text-lg text-muted-foreground">{sub}</p></Reveal>
       </div>
     </section>
@@ -140,7 +140,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
       <div className="relative mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-12">
         <div className="md:col-span-7">
           <Eyebrow>About VND Tech</Eyebrow>
-          <SplitText as="h2" text={"SMALL SENIOR TEAM.\nZERO AGENCY BLOAT."} className="font-display text-4xl font-extrabold leading-[0.98] md:text-6xl" stagger={0.08} />
+          <SplitText as="h2" text={"SMALL SENIOR TEAM.\nZERO AGENCY BLOAT."} className="font-display text-3xl font-extrabold leading-[1.02] sm:text-4xl md:text-6xl" stagger={0.08} />
           <Reveal delay={0.15}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
               VND Tech is an independent product and software studio. We pair practical UI design with clean full-stack engineering so your website, app, or internal tool ships fast and stays maintainable.
@@ -232,7 +232,7 @@ export function ServicesGrid({ limit }: { limit?: number }) {
           <div className="mb-16 flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
               <Eyebrow>What We Do</Eyebrow>
-              <SplitText as="h2" text={"WHAT WE\nDESIGN & BUILD."} className="font-display text-4xl font-extrabold leading-[0.98] md:text-6xl" stagger={0.08} />
+              <SplitText as="h2" text={"WHAT WE\nDESIGN & BUILD."} className="font-display text-3xl font-extrabold leading-[1.02] sm:text-4xl md:text-6xl" stagger={0.08} />
             </div>
             <Link to="/services" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground hover:text-primary">All Services →</Link>
           </div>
@@ -506,7 +506,7 @@ export function Testimonials() {
             <SplitText
               as="h2"
               text={"TRUSTED BY\nREAL TEAMS."}
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[0.98]"
+              className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold leading-[1.02]"
               stagger={0.08}
             />
           </div>
@@ -587,7 +587,7 @@ export function FaqSection() {
           <SplitText
             as="h2"
             text={"FREQUENTLY\nASKED."}
-            className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[0.98]"
+            className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold leading-[1.02]"
             stagger={0.08}
           />
           <p className="mt-4 mx-auto max-w-xl text-sm sm:text-base text-zinc-400">
