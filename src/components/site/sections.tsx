@@ -60,9 +60,6 @@ export function Hero() {
       </motion.div>
 
       <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-28 md:pb-0">
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <Eyebrow>VND Tech · Palani, India</Eyebrow>
-        </motion.div>
         <SplitText
           as="h1"
           text={"SOFTWARE BUILT\nTO PERFORM."}
