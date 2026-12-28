@@ -60,12 +60,7 @@ export function Hero() {
       </motion.div>
 
       <motion.div style={{ opacity: fade }} className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-28 md:pb-0">
-        <SplitText
-          as="h1"
-          text={"SOFTWARE BUILT\nTO PERFORM."}
-          delay={0.08}
-          className="font-display text-[clamp(2.15rem,8.2vw,5.25rem)] font-extrabold leading-[0.98] tracking-tight [&>span:last-child]:text-gradient-red"
-        />
+        <HeroHeadline />
         <motion.p
           className="mt-7 max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg"
           initial={{ opacity: 0, y: 18 }}
@@ -92,6 +87,42 @@ export function Hero() {
         </motion.div>
       </motion.div>
     </section>
+  );
+}
+
+function HeroHeadline() {
+  const lines = [
+    { words: ["SOFTWARE", "BUILT"], accent: false },
+    { words: ["TO", "PERFORM."], accent: true },
+  ];
+
+  return (
+    <h1 className="font-display text-[clamp(2.15rem,8.2vw,5.25rem)] font-extrabold leading-[1.02] tracking-tight select-none">
+      {lines.map((line, li) => (
+        <span key={li} className="block">
+          {line.words.map((word, wi) => (
+            <motion.span
+              key={word}
+              className={cn(
+                "relative mr-[0.26em] inline-block cursor-pointer last:mr-0 transition-colors duration-200",
+                line.accent ? "text-gradient-red" : "text-white hover:text-primary"
+              )}
+              initial={{ y: 28, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.08 + (li * 2 + wi) * 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={{ y: -6, scale: 1.03 }}
+              whileTap={{ y: -3, scale: 0.96 }}
+            >
+              {word}
+            </motion.span>
+          ))}
+        </span>
+      ))}
+    </h1>
   );
 }
 
