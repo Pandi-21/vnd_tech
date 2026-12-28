@@ -39,7 +39,7 @@ export function Nav() {
           scrolled ? "glass border-b py-3" : "border-b border-transparent py-6",
         )}
       >
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6">
+        <nav className="mx-auto flex w-full items-center justify-between px-6 md:px-10 lg:px-14">
           <Link to="/" aria-label="VND Tech home"><Logo /></Link>
           <ul className="hidden items-center gap-10 md:flex">
             {NAV.map((n) => (

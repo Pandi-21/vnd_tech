@@ -303,7 +303,7 @@ export function ProjectsShowcase() {
   const { scrollYProgress } = useScroll({ target: ref });
   const isMobile = useIsMobile();
   const isSingle = PROJECTS.length <= 1;
-  const endX = isMobile ? (isSingle ? "-58%" : "-76%") : (isSingle ? "-15%" : "-62%");
+  const endX = isMobile ? (isSingle ? "-58%" : "-76%") : (isSingle ? "-34%" : "-62%");
   const x = useTransform(scrollYProgress, [0, 1], ["0%", endX]);
   const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
   return (
