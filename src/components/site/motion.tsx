@@ -107,6 +107,9 @@ export function TiltCard({ children, className }: { children: ReactNode; classNa
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       whileTap={{ scale: 0.985 }}
       onPointerMove={(e) => updateTilt(e.clientX, e.clientY)}
+      onTouchStart={(e) => {
+        if (e.touches[0]) updateTilt(e.touches[0].clientX, e.touches[0].clientY);
+      }}
       onTouchMove={(e) => {
         if (e.touches[0]) updateTilt(e.touches[0].clientX, e.touches[0].clientY);
       }}

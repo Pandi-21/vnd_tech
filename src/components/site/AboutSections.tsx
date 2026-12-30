@@ -59,7 +59,7 @@ export function AboutHero() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <Reveal delay={0.18} className="h-full">
             <TiltCard className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:shadow-[0_15px_35px_-12px_rgba(255,26,26,0.22)]">
-              <div className="mb-5 h-0.5 w-10 rounded-full bg-primary/70 transition-all duration-300 group-hover:w-20 group-hover:bg-primary" />
+              <div className="mb-5 h-0.5 w-10 rounded-full bg-primary/70 transition-all duration-300 group-hover:w-20 group-hover:bg-primary group-active:w-20 group-active:bg-primary" />
               <p className="relative text-sm sm:text-base text-zinc-300 leading-relaxed">
                 VND Tech is an initiative of <span className="text-white font-semibold">VND Media Group</span>, delivering professional services, innovative technology solutions, digital products and business-driven ventures.
               </p>
@@ -71,7 +71,7 @@ export function AboutHero() {
 
           <Reveal delay={0.26} className="h-full">
             <TiltCard className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:shadow-[0_15px_35px_-12px_rgba(255,26,26,0.22)]">
-              <div className="mb-5 h-0.5 w-10 rounded-full bg-primary/70 transition-all duration-300 group-hover:w-20 group-hover:bg-primary" />
+              <div className="mb-5 h-0.5 w-10 rounded-full bg-primary/70 transition-all duration-300 group-hover:w-20 group-hover:bg-primary group-active:w-20 group-active:bg-primary" />
               <p className="relative text-sm sm:text-base text-zinc-300 leading-relaxed">
                 Our approach combines creativity, technology and business understanding to solve real-world challenges, simplify operations and create new growth opportunities.
               </p>
@@ -137,19 +137,19 @@ export function AboutServicesCatalog() {
               viewport={{ once: true, margin: "-30px" }}
               transition={{ duration: 0.45, delay: (i % 4) * 0.06, ease }}
               whileHover={{ y: -5, scale: 1.015 }}
-              whileTap={{ scale: 0.97 }}
-              className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d10]/90 p-5 transition-all duration-300 hover:border-primary/60 hover:bg-[#131319] hover:shadow-[0_12px_28px_-10px_rgba(255,26,26,0.28)] cursor-pointer"
+              whileTap={{ scale: 0.965, y: -2 }}
+              className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d10]/90 p-5 transition-all duration-300 hover:border-primary/60 hover:bg-[#131319] hover:shadow-[0_12px_28px_-10px_rgba(255,26,26,0.28)] active:border-primary/60 active:bg-[#131319] cursor-pointer"
             >
-              <span className="absolute left-0 top-3 bottom-3 w-[2px] scale-y-0 rounded-full bg-primary transition-transform duration-300 group-hover:scale-y-100" />
+              <span className="absolute left-0 top-3 bottom-3 w-[2px] scale-y-0 rounded-full bg-primary transition-transform duration-300 group-hover:scale-y-100 group-active:scale-y-100" />
               <div className="flex items-center gap-3.5">
-                <span className="font-mono text-xs font-medium text-primary/80 transition-transform duration-300 group-hover:scale-110 group-hover:text-primary">
+                <span className="font-mono text-xs font-medium text-primary/80 transition-transform duration-300 group-hover:scale-110 group-hover:text-primary group-active:scale-110 group-active:text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-sm sm:text-[15px] font-semibold text-zinc-200 group-hover:text-white transition-colors leading-snug">
+                <span className="text-sm sm:text-[15px] font-semibold text-zinc-200 group-hover:text-white group-active:text-white transition-colors leading-snug">
                   {service}
                 </span>
               </div>
-              <span className="text-xs text-primary opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+              <span className="text-xs text-primary opacity-60 transition-all duration-300 md:opacity-0 md:-translate-x-2 md:group-hover:opacity-100 md:group-hover:translate-x-0 group-active:opacity-100 group-active:translate-x-0">
                 →
               </span>
             </motion.div>
@@ -443,7 +443,7 @@ export function VisionMissionSection() {
           >
             <TiltCard className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d10] p-8 sm:p-10 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_18px_40px_-14px_rgba(255,26,26,0.28)]">
               <div className="relative flex items-center gap-3 text-primary">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white group-active:scale-110 group-active:bg-primary group-active:text-white">
                   <Eye className="h-4 w-4" />
                 </span>
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em]">
@@ -465,7 +465,7 @@ export function VisionMissionSection() {
           >
             <TiltCard className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d10] p-8 sm:p-10 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_18px_40px_-14px_rgba(255,26,26,0.28)]">
               <div className="relative flex items-center gap-3 text-primary">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white group-active:scale-110 group-active:bg-primary group-active:text-white">
                   <Target className="h-4 w-4" />
                 </span>
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em]">
