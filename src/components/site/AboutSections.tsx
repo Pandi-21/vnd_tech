@@ -57,26 +57,28 @@ export function AboutHero() {
         </Reveal>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Reveal delay={0.18}>
-            <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-sm transition-colors duration-300 hover:border-primary/40">
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          <Reveal delay={0.18} className="h-full">
+            <TiltCard className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:shadow-[0_15px_35px_-12px_rgba(255,26,26,0.22)]">
+              <div className="mb-5 h-0.5 w-10 rounded-full bg-primary/70 transition-all duration-300 group-hover:w-20 group-hover:bg-primary" />
+              <p className="relative text-sm sm:text-base text-zinc-300 leading-relaxed">
                 VND Tech is an initiative of <span className="text-white font-semibold">VND Media Group</span>, delivering professional services, innovative technology solutions, digital products and business-driven ventures.
               </p>
-              <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+              <p className="relative mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors">
                 We empower businesses, entrepreneurs and organisations through a diverse range of services spanning Digital Marketing, Media & Advertising, Information Technology, Website Development, Software Development, AI Automation and Digital Solutions.
               </p>
-            </div>
+            </TiltCard>
           </Reveal>
 
-          <Reveal delay={0.26}>
-            <div className="h-full rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-sm transition-colors duration-300 hover:border-primary/40">
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          <Reveal delay={0.26} className="h-full">
+            <TiltCard className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:shadow-[0_15px_35px_-12px_rgba(255,26,26,0.22)]">
+              <div className="mb-5 h-0.5 w-10 rounded-full bg-primary/70 transition-all duration-300 group-hover:w-20 group-hover:bg-primary" />
+              <p className="relative text-sm sm:text-base text-zinc-300 leading-relaxed">
                 Our approach combines creativity, technology and business understanding to solve real-world challenges, simplify operations and create new growth opportunities.
               </p>
-              <p className="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+              <p className="relative mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed group-hover:text-zinc-300 transition-colors">
                 Beyond services, we focus on developing innovative digital products, building scalable platforms and exploring emerging business opportunities that create long-term value.
               </p>
-            </div>
+            </TiltCard>
           </Reveal>
         </div>
       </div>
@@ -130,19 +132,25 @@ export function AboutServicesCatalog() {
           {ABOUT_SERVICES.map((service, i) => (
             <motion.div
               key={service}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.45, delay: (i % 4) * 0.05, ease }}
-              whileHover={{ y: -4 }}
-              whileTap={{ scale: 0.98 }}
-              className="group relative flex items-center gap-4 rounded-2xl border border-white/10 bg-[#0d0d10]/90 p-5 transition-colors duration-300 hover:border-primary/50 hover:bg-[#121217]"
+              transition={{ duration: 0.45, delay: (i % 4) * 0.06, ease }}
+              whileHover={{ y: -5, scale: 1.015 }}
+              whileTap={{ scale: 0.97 }}
+              className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d10]/90 p-5 transition-all duration-300 hover:border-primary/60 hover:bg-[#131319] hover:shadow-[0_12px_28px_-10px_rgba(255,26,26,0.28)] cursor-pointer"
             >
-              <span className="font-mono text-xs font-medium text-primary/80 group-hover:text-primary transition-colors">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-sm sm:text-[15px] font-semibold text-zinc-200 group-hover:text-white transition-colors leading-snug">
-                {service}
+              <span className="absolute left-0 top-3 bottom-3 w-[2px] scale-y-0 rounded-full bg-primary transition-transform duration-300 group-hover:scale-y-100" />
+              <div className="flex items-center gap-3.5">
+                <span className="font-mono text-xs font-medium text-primary/80 transition-transform duration-300 group-hover:scale-110 group-hover:text-primary">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="text-sm sm:text-[15px] font-semibold text-zinc-200 group-hover:text-white transition-colors leading-snug">
+                  {service}
+                </span>
+              </div>
+              <span className="text-xs text-primary opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0">
+                →
               </span>
             </motion.div>
           ))}
@@ -426,43 +434,53 @@ export function VisionMissionSection() {
       <div className="pointer-events-none absolute right-0 bottom-0 h-[500px] w-[500px] ambient-red opacity-25" />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="grid gap-6 md:grid-cols-2">
-          <Reveal delay={0.05}>
-            <motion.div
-              whileHover={{ y: -4 }}
-              className="h-full rounded-3xl border border-white/10 bg-[#0d0d10] p-8 sm:p-10 transition-colors duration-300 hover:border-primary/50"
-            >
-              <div className="flex items-center gap-3 text-primary">
-                <Eye className="h-5 w-5" />
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.6, ease }}
+            className="h-full"
+          >
+            <TiltCard className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d10] p-8 sm:p-10 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_18px_40px_-14px_rgba(255,26,26,0.28)]">
+              <div className="relative flex items-center gap-3 text-primary">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                  <Eye className="h-4 w-4" />
+                </span>
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em]">
                   Our Vision
                 </span>
               </div>
-              <p className="mt-5 font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+              <p className="relative mt-5 font-display text-xl sm:text-2xl font-bold text-white leading-snug">
                 To build a diversified ecosystem of services, products, platforms and businesses that shapes the future of media, technology and digital innovation.
               </p>
-            </motion.div>
-          </Reveal>
+            </TiltCard>
+          </motion.div>
 
-          <Reveal delay={0.12}>
-            <motion.div
-              whileHover={{ y: -4 }}
-              className="h-full rounded-3xl border border-white/10 bg-[#0d0d10] p-8 sm:p-10 transition-colors duration-300 hover:border-primary/50"
-            >
-              <div className="flex items-center gap-3 text-primary">
-                <Target className="h-5 w-5" />
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.6, delay: 0.08, ease }}
+            className="h-full"
+          >
+            <TiltCard className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d10] p-8 sm:p-10 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_18px_40px_-14px_rgba(255,26,26,0.28)]">
+              <div className="relative flex items-center gap-3 text-primary">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                  <Target className="h-4 w-4" />
+                </span>
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em]">
                   Our Mission
                 </span>
               </div>
-              <p className="mt-5 font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+              <p className="relative mt-5 font-display text-xl sm:text-2xl font-bold text-white leading-snug">
                 To empower businesses with innovative services, accessible technology and scalable digital solutions while transforming ideas into valuable business opportunities.
               </p>
-            </motion.div>
-          </Reveal>
+            </TiltCard>
+          </motion.div>
         </div>
 
         <Reveal delay={0.18} className="mt-8">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0e] p-8 sm:p-12">
+          <TiltCard className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0e] p-8 sm:p-12 transition-all duration-300 hover:border-primary/45 hover:shadow-[0_18px_40px_-14px_rgba(255,26,26,0.22)]">
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
             <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
@@ -486,7 +504,7 @@ export function VisionMissionSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </TiltCard>
         </Reveal>
       </div>
     </section>
