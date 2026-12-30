@@ -160,8 +160,7 @@ export function Marquee() {
 export function AboutSection({ full = false }: { full?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
-  const rot = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   return (
     <section ref={ref} className="relative overflow-hidden py-28 md:py-40">
       <div className="pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] ambient-red opacity-40" />
@@ -199,12 +198,72 @@ export function AboutSection({ full = false }: { full?: boolean }) {
           )}
         </div>
         <div className="relative md:col-span-5">
-          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-3xl border">
-            <motion.img style={{ y }} src={ABOUT_IMG} alt="Abstract red neural network" loading="lazy" width={1280} height={960} className="h-[120%] w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+          <Reveal>
+            <TiltCard className="group relative overflow-hidden rounded-3xl border border-white/15 bg-[#0c0c10] p-6 sm:p-8 shadow-2xl transition-all duration-300 hover:border-primary/50">
+              <motion.img
+                style={{ y }}
+                src={ABOUT_IMG}
+                alt="VND Tech digital ecosystem backdrop"
+                loading="lazy"
+                width={1280}
+                height={960}
+                className="pointer-events-none absolute inset-0 h-[118%] w-full object-cover opacity-30 transition-opacity duration-500 group-hover:opacity-45"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background/95" />
+
+              <div className="relative z-10 flex flex-col justify-between gap-6">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                    VND Media Group
+                  </span>
+                  <span className="font-mono text-[11px] text-zinc-400">EST. PALANI</span>
+                </div>
+
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-white">
+                    Services First.{" "}
+                    <span className="text-gradient-red">Innovation Always.</span>
+                  </h3>
+                  <p className="mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                    Media, technology, custom software, and AI automation built under one roof.
+                  </p>
+                </div>
+
+                <div className="space-y-2.5">
+                  {[
+                    { code: "01", label: "Digital Marketing & Media" },
+                    { code: "02", label: "Websites & Custom Software" },
+                    { code: "03", label: "AI Voice & WhatsApp Automation" },
+                    { code: "04", label: "Billing, CRM & Industry Apps" },
+                  ].map((item) => (
+                    <div
+                      key={item.code}
+                      className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors duration-200 hover:border-primary/40 hover:bg-white/[0.06] active:border-primary/50"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-[11px] text-primary">{item.code}</span>
+                        <span className="text-xs sm:text-sm font-medium text-zinc-200">{item.label}</span>
+                      </div>
+                      <span className="text-xs text-zinc-500">↗</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                    16+ Services · 25+ Products
+                  </span>
+                  <Link
+                    to="/about"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary hover:underline"
+                  >
+                    Explore All →
+                  </Link>
+                </div>
+              </div>
+            </TiltCard>
           </Reveal>
-          <motion.div style={{ rotate: rot }} className="absolute -bottom-10 -left-10 h-32 w-32 border border-primary/60" aria-hidden />
-          <motion.div style={{ rotate: rot }} className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-gradient-red opacity-80 blur-sm" aria-hidden />
         </div>
       </div>
     </section>
