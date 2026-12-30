@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { buildPageHead } from "@/lib/seo";
 import {
   AboutHero,
-  StoryTimeline,
-  CoreValues,
-  TechStackMatrix,
+  AboutServicesCatalog,
+  AboutProductsShowcase,
+  AboutVentures,
+  VisionMissionSection,
   StudioLocation,
 } from "@/components/site/AboutSections";
 import { Stats, CtaBand } from "@/components/site/sections";
@@ -12,20 +13,21 @@ import { Stats, CtaBand } from "@/components/site/sections";
 export const Route = createFileRoute("/about")({
   head: () =>
     buildPageHead({
-      title: "About — VND Tech | Digital Engineering Studio",
+      title: "About — VND Tech | A Venture of VND Media Group",
       description:
-        "The story, principles, tech stack, and engineering team behind VND Tech. High-performance digital engineering studio in Tamil Nadu, India.",
+        "VND Tech is an initiative of VND Media Group, delivering digital marketing, websites, custom software, AI automation, and scalable digital products.",
       path: "/about",
       ogTitle: "About — VND Tech",
-      ogDescription: "Beyond code. We shape what's next.",
+      ogDescription: "Empowering Businesses Through Media, Technology & Digital Innovation.",
       breadcrumbName: "About",
     }),
   component: () => (
     <>
       <AboutHero />
-      <StoryTimeline />
-      <CoreValues />
-      <TechStackMatrix />
+      <AboutServicesCatalog />
+      <AboutProductsShowcase />
+      <AboutVentures />
+      <VisionMissionSection />
       <Stats />
       <StudioLocation />
       <CtaBand />
