@@ -117,7 +117,7 @@ export function ProposalModal() {
     };
 
     try {
-      // Direct submission to enquiries.vndmedia@gmail.com via FormSubmit AJAX API
+      // Direct submission to enquiries@vndtech.co.in via FormSubmit AJAX API
       const res = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
         method: "POST",
         headers: {

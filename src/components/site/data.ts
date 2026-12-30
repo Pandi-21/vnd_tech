@@ -13,14 +13,14 @@ export const NAV = [
 ] as const;
 
 export const CONTACT = {
-  email: "enquiries.vndmedia@gmail.com",
+  email: "enquiries@vndtech.co.in",
   phone: "+91 88255 08237",
   address: "1st Floor, VND Media Group, Palani, Tamil Nadu, India",
   mapUrl: "https://maps.google.com/?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India",
   mapEmbedUrl: "https://maps.google.com/maps?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India&t=&z=16&ie=UTF8&iwloc=&output=embed",
   socials: [
     { label: "WhatsApp", href: "https://wa.me/918825508237" },
-    { label: "Email", href: "mailto:enquiries.vndmedia@gmail.com" },
+    { label: "Email", href: "mailto:enquiries@vndtech.co.in" },
     { label: "Google Maps", href: "https://maps.google.com/?q=1st+Floor,+VND+Media+Group,+Palani,+Tamil+Nadu,+India" },
   ],
 };

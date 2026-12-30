@@ -807,7 +807,7 @@ export function ContactForm() {
             };
 
             try {
-              const res = await fetch("https://formsubmit.co/ajax/enquiries.vndmedia@gmail.com", {
+              const res = await fetch(`https://formsubmit.co/ajax/${CONTACT.email}`, {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
@@ -821,13 +821,13 @@ export function ContactForm() {
               if (res.ok) {
                 form.reset();
                 toast.success("Thank you! Your inquiry has been sent.", {
-                  description: "We have received your details at enquiries.vndmedia@gmail.com and will get back to you within 24 hours.",
+                  description: `We have received your details at ${CONTACT.email} and will get back to you within 24 hours.`,
                 });
               } else {
                 if (data?.message && typeof data.message === "string" && data.message.includes("Activation")) {
                   form.reset();
                   toast.success("Inquiry submitted successfully!", {
-                    description: "Your message has been sent to enquiries.vndmedia@gmail.com.",
+                    description: `Your message has been sent to ${CONTACT.email}.`,
                   });
                 } else {
                   throw new Error(data?.message || "Failed to submit form");
