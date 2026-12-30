@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useScroll, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Star, Quote, CheckCircle2, ChevronDown, Sparkles, ArrowRight } from "lucide-react";
+import { Star, Quote, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import heroImg from "@/assets/hero-shapes.jpg";

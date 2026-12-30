@@ -12,7 +12,6 @@ import {
   Rocket,
   Eye,
   Target,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Eyebrow, Reveal, SplitText, TiltCard } from "./motion";
@@ -481,8 +480,8 @@ export function VisionMissionSection() {
             <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl" />
             <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-primary">
-                  <Sparkles className="h-4 w-4" />
+                <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-primary">
+                  <span className="h-px w-6 bg-primary" />
                   <span>Building What's Next</span>
                 </div>
                 <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
