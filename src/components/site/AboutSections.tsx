@@ -293,7 +293,7 @@ export function AboutProductsShowcase() {
 
         <motion.div
           layout
-          className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 flex flex-wrap justify-center gap-6"
         >
           <AnimatePresence mode="popLayout">
             {visibleCategories.map((cat) => {
@@ -306,7 +306,7 @@ export function AboutProductsShowcase() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.35, ease }}
-                  className="h-full"
+                  className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
                 >
                   <TiltCard className="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/95 p-7 transition-colors duration-300 hover:border-primary/50">
                     <div>
