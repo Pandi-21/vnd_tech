@@ -111,7 +111,6 @@ const ABOUT_SERVICES = [
 export function AboutServicesCatalog() {
   return (
     <section className="relative overflow-hidden py-24 md:py-32 bg-[#08080a] border-t border-white/10">
-      <div className="pointer-events-none absolute right-0 top-1/4 h-[460px] w-[460px] ambient-red opacity-25" />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
           <div>
@@ -237,7 +236,6 @@ export function AboutProductsShowcase() {
 
   return (
     <section className="relative overflow-hidden py-24 md:py-32 bg-surface border-t border-white/10">
-      <div className="pointer-events-none absolute left-1/3 top-1/4 h-[520px] w-[520px] ambient-red opacity-25" />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div>
@@ -431,7 +429,6 @@ export function AboutVentures() {
 export function VisionMissionSection() {
   return (
     <section className="relative overflow-hidden py-24 md:py-32 bg-surface border-t border-white/10">
-      <div className="pointer-events-none absolute right-0 bottom-0 h-[500px] w-[500px] ambient-red opacity-25" />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="grid gap-6 md:grid-cols-2">
           <motion.div

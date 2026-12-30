@@ -36,24 +36,6 @@ export const TESTIMONIALS = [
     tag: "Social Impact Platform",
     projectUrl: "https://www.helphomesindia.org/",
   },
-  {
-    quote:
-      "We worked directly with the engineers writing our code—no middlemen, no weekly status fluff. Every Friday we had a live staging link to test, and our dashboard load times dropped below a second.",
-    author: "Karthik V.",
-    role: "Product Lead",
-    org: "FinTech Operations",
-    rating: 5,
-    tag: "Web Application",
-  },
-  {
-    quote:
-      "They took our manual WhatsApp and spreadsheet workflow and turned it into a clean internal system with automated alerts. Straightforward communication and zero surprises at handoff.",
-    author: "Aravind M.",
-    role: "Co-Founder",
-    org: "Logistics & Automation",
-    rating: 5,
-    tag: "Workflow Automation",
-  },
 ];
 
 export const FAQS = [

@@ -163,7 +163,6 @@ export function AboutSection({ full = false }: { full?: boolean }) {
   const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
   return (
     <section ref={ref} className="relative overflow-hidden py-28 md:py-40">
-      <div className="pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] ambient-red opacity-40" />
       <div className="relative mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-12">
         <div className="md:col-span-7">
           <Eyebrow>About VND Tech</Eyebrow>
@@ -214,7 +213,7 @@ export function AboutSection({ full = false }: { full?: boolean }) {
               <div className="relative z-10 flex flex-col justify-between gap-6">
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                     VND Media Group
                   </span>
                   <span className="font-mono text-[11px] text-zinc-400">EST. PALANI</span>
@@ -471,7 +470,6 @@ export function ProjectsGrid() {
 export function WhyUs() {
   return (
     <section className="relative overflow-hidden py-20 md:py-40">
-      <div className="pointer-events-none absolute right-0 top-1/3 h-[600px] w-[600px] ambient-red opacity-40" />
       <div className="relative mx-auto max-w-7xl px-6">
         <Eyebrow>Why VND Tech</Eyebrow>
         <SplitText as="h2" text={"HOW WE\nWORK WITH YOU."} className="font-display text-3xl sm:text-5xl md:text-7xl font-extrabold leading-[0.98]" stagger={0.08} />
@@ -585,7 +583,6 @@ export function TechStackTicker() {
 export function Testimonials() {
   return (
     <section className="relative overflow-hidden py-24 md:py-36 bg-[#08080a] border-t border-white/10">
-      <div className="pointer-events-none absolute left-1/4 top-1/4 h-[500px] w-[500px] ambient-red opacity-30" />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <div>
@@ -598,14 +595,14 @@ export function Testimonials() {
             />
           </div>
           <p className="max-w-md text-sm sm:text-base text-zinc-400">
-            Feedback from organizations, founders, and product leads we have built web, mobile, and automation systems with.
+            Verified feedback from partners we have built live web platforms and digital systems with.
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className={cn("grid gap-6", TESTIMONIALS.length === 1 ? "md:grid-cols-12" : "md:grid-cols-3")}>
           {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.author} delay={i * 0.15}>
-              <div className="group relative flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/90 backdrop-blur-md p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_15px_35px_-10px_rgba(255,26,26,0.22)]">
+            <Reveal key={t.author} delay={i * 0.12} className={TESTIMONIALS.length === 1 ? "md:col-span-7" : ""}>
+              <div className="group relative flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/90 backdrop-blur-md p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50">
                 <div>
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-1 text-primary">
@@ -651,6 +648,33 @@ export function Testimonials() {
               </div>
             </Reveal>
           ))}
+
+          {TESTIMONIALS.length === 1 && (
+            <Reveal delay={0.15} className="md:col-span-5">
+              <div className="flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-[#0d0d10]/60 p-8">
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+                    Work With Us
+                  </span>
+                  <h3 className="mt-4 font-display text-2xl font-bold text-white leading-snug">
+                    Ready to launch your next website, software, or automation build?
+                  </h3>
+                  <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
+                    Direct collaboration with our Palani team—clear milestones, weekly staging builds, and 100% code ownership.
+                  </p>
+                </div>
+                <div className="mt-8 pt-6 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={openProposalModal}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-zinc-950 transition-colors hover:bg-primary hover:text-white"
+                  >
+                    Start a Conversation →
+                  </button>
+                </div>
+              </div>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>
@@ -667,7 +691,6 @@ export function FaqSection() {
 
   return (
     <section className="relative overflow-hidden py-24 md:py-36 bg-surface border-t border-white/10">
-      <div className="pointer-events-none absolute right-0 bottom-0 h-[500px] w-[500px] ambient-red opacity-25" />
       <div className="relative mx-auto max-w-5xl px-6">
         <div className="text-center mb-16">
           <Eyebrow>FAQ</Eyebrow>
