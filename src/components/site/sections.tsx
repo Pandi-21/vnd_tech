@@ -67,12 +67,12 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.6 }}
         >
-          We design and engineer fast web platforms, mobile apps, and custom internal systems—built directly by senior engineers with zero agency bloat.
+          Transforming ideas into powerful digital experiences through technology, innovation, and creativity.
         </motion.p>
         <motion.div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.6 }}>
           <Magnetic className="w-full sm:w-auto">
             <Link to="/services" className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-gradient-red px-8 py-4 font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03] sm:w-auto">
-              Explore Services <span className="transition-transform group-hover:translate-x-1">→</span>
+              Explore Our Solutions <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </Magnetic>
           <Magnetic className="w-full sm:w-auto">
@@ -81,7 +81,7 @@ export function Hero() {
               onClick={openProposalModal}
               className="inline-flex w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.02] px-8 py-4 font-semibold transition-colors hover:border-primary hover:bg-primary/10 sm:w-auto cursor-pointer"
             >
-              Start a Project
+              Let's Work Together
             </button>
           </Magnetic>
         </motion.div>
@@ -92,12 +92,12 @@ export function Hero() {
 
 function HeroHeadline() {
   const lines = [
-    { words: ["SOFTWARE", "BUILT"], accent: false },
-    { words: ["TO", "PERFORM."], accent: true },
+    { words: ["WE", "BUILD"], accent: false },
+    { words: ["WHAT'S", "NEXT."], accent: true },
   ];
 
   return (
-    <h1 className="font-display text-[clamp(2.15rem,8.2vw,5.25rem)] font-extrabold leading-[1.02] tracking-tight select-none">
+    <h1 className="font-display text-[clamp(2.35rem,9vw,5.5rem)] font-bold leading-[0.98] tracking-tight select-none">
       {lines.map((line, li) => (
         <span key={li} className="block">
           {line.words.map((word, wi) => (
