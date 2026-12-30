@@ -1,9 +1,7 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
-  MapPin,
   Globe2,
-  ExternalLink,
   Layers,
   Cpu,
   Briefcase,
@@ -18,7 +16,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Eyebrow, Reveal, SplitText, TiltCard } from "./motion";
-import { CONTACT } from "./data";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -491,89 +488,6 @@ export function VisionMissionSection() {
             </div>
           </div>
         </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------------------------------------------
- * 6. STUDIO & GLOBAL PRESENCE
- * ------------------------------------------------------------- */
-export function StudioLocation() {
-  return (
-    <section className="relative overflow-hidden py-24 md:py-32 bg-[#08080a] border-t border-white/10">
-      <div className="pointer-events-none absolute left-0 bottom-0 h-[450px] w-[450px] ambient-red opacity-25" />
-      <div className="relative mx-auto max-w-7xl px-6">
-        <div className="grid gap-12 md:grid-cols-12 items-center">
-          <div className="md:col-span-6">
-            <Eyebrow>Our Studio & Footprint</Eyebrow>
-            <SplitText
-              as="h2"
-              text={"ROOTED IN TAMIL NADU.\nDELIVERING WORLDWIDE."}
-              className="font-display text-3xl sm:text-5xl font-bold leading-[1.02]"
-              stagger={0.08}
-            />
-            <p className="mt-6 text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Based in Palani, Tamil Nadu, we focus on clear communication and dependable engineering—delivering websites, software products, and automation systems for businesses across regions.
-            </p>
-
-            <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-primary font-semibold">
-                    Physical Studio
-                  </div>
-                  <div className="text-sm font-medium text-white mt-1">
-                    {CONTACT.address}
-                  </div>
-                  <a
-                    href={CONTACT.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-                  >
-                    <span>View on Google Maps</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-                <Globe2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                <div>
-                  <div className="font-mono text-xs uppercase tracking-wider text-primary font-semibold">
-                    Active Client Timezones
-                  </div>
-                  <div className="text-sm text-zinc-300 mt-1 flex flex-wrap gap-2">
-                    {["IST (India)", "GST (UAE / Gulf)", "GMT (UK)", "EST / PST (USA)", "SGT (Singapore)"].map((tz) => (
-                      <span key={tz} className="rounded-md border border-white/10 bg-black/40 px-2 py-0.5 text-xs text-white">
-                        {tz}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="md:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white/15 bg-card/60 shadow-2xl">
-              <iframe
-                title="VND Tech Studio Location"
-                src={CONTACT.mapEmbedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0, filter: "invert(92%) hue-rotate(180deg) contrast(120%)" }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full opacity-80 transition-opacity hover:opacity-100"
-              />
-              <div className="pointer-events-none absolute inset-0 rounded-3xl border border-primary/30" />
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

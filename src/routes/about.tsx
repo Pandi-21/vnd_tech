@@ -6,7 +6,6 @@ import {
   AboutProductsShowcase,
   AboutVentures,
   VisionMissionSection,
-  StudioLocation,
 } from "@/components/site/AboutSections";
 import { Stats, CtaBand } from "@/components/site/sections";
 
@@ -29,7 +28,6 @@ export const Route = createFileRoute("/about")({
       <AboutVentures />
       <VisionMissionSection />
       <Stats />
-      <StudioLocation />
       <CtaBand />
     </>
   ),
